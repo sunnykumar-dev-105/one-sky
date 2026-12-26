@@ -44,9 +44,9 @@ The experience moves through acknowledgement, agency and belonging. Its learning
 
 The website is designed to run directly in a browser, with no installation required for visitors.
 
-**Planned public URL:** https://sunnykumar-dev-105.github.io/one-sky/
+**[Launch One Sky →](https://sunnykumar-dev-105.github.io/one-sky/)**
 
-GitHub Pages deployment and live submission checks must be completed before this URL is treated as a verified public release.
+All three public routes returned HTTP 200. One controlled world insert and read-back were verified against the live database; ongoing public operation remains subject to the release checklist.
 
 ## System architecture
 
@@ -104,7 +104,9 @@ one-sky/
 | Gift and image submission request paths | Passed with mocked external APIs |
 | Supabase table reads | Verified against the existing live service |
 | Climate service connectivity | Verified during integration |
-| Live writes, physical camera, production-origin checks | Pending manual verification |
+| Live world insert and read-back | Passed with a controlled synthetic record |
+| Lost write acknowledgement and recovery | Passed in isolated browser test; unchanged retry reused the record ID |
+| Live gifts, media writes, physical camera | Pending manual verification |
 | Database access policies, moderation and abuse controls | Pending administrative review |
 
 Read the [release checklist](docs/release-checklist.md) before promoting the project broadly. The current backend is shared with the original published experiences. A world identifier is not an authentication credential.

@@ -8,7 +8,7 @@ An interactive climate-learning platform that connects personal climate history,
 
 **Personal project by Sunny Kumar**
 
-[Explore the source](#project-structure) · [How it works](#the-experience) · [Architecture](#system-architecture) · [Release checks](docs/release-checklist.md)
+**[Open the live experience](https://sunnykumar-dev-105.github.io/one-sky/)** · [Explore the source](#project-structure) · [How it works](#the-experience) · [Architecture](#system-architecture) · [Release checks](docs/release-checklist.md)
 
 ![HTML](https://img.shields.io/badge/HTML5-0D1728?style=flat-square&logo=html5&logoColor=E34F26)
 ![JavaScript](https://img.shields.io/badge/JavaScript-0D1728?style=flat-square&logo=javascript)

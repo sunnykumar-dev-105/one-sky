@@ -394,26 +394,25 @@ async function give(p,type){
   var targetId=String(p.id||'');
   var targetMarker=targetId?'[target:'+targetId+'] ':'';
   var g={patch_id:p.id,gift_type:type,from_city:(own&&own.city)||'a stranger',message:targetMarker+label+' this world',created_at:new Date().toISOString()};
+  if(state.mode==='live'){
+    if(!validUuid(p.id)){toast('This world is not available for gifting.');return}
+    if(state.savingGift){toast('Please wait for your gift to save.');return}
+    state.savingGift=true;
+    try{
+      var response=await fetch(rest('/rest/v1/'+state.cfg.GIFT_TABLE),{method:'POST',headers:headers({'Prefer':'return=minimal'}),body:JSON.stringify(g)});
+      if(!response.ok)throw new Error('HTTP '+response.status+' '+(await response.text()).slice(0,160));
+    }catch(e){console.warn(e);toast('Gift not confirmed. Check connection before trying again.');return}
+    finally{state.savingGift=false}
+  }
+  else if(state.mode!=='demo'){toast('Reconnect to Commons before gifting.');return}
   drawGiftLine(own,p,type);
   state.localGifts.push(g);state.gifts.push(g);
   render();impactGiftVisual(p,type);renderPatchDrawer(p);
   burst(type==='light'?'#ebc978':type==='life'?'#92d58f':'#88eaff');
-  toast('You '+label+' '+shortPlace(p.city)+'.');
+  toast((state.mode==='demo'?'Sample only — ':'Gift saved — ')+label+' '+shortPlace(p.city)+'.');
   var action=type==='light'?'left light':type==='life'?'planted life':'breathed';
   pushEvent('You '+action+' in '+shortPlace(p.city)+'.');
-  if(hasLive() && state.mode==="live"){
-    try{
-      var dbGift={
-        patch_id:validUuid(p.id)?p.id:null,
-        gift_type:type,
-        from_city:(own&&own.city)||'a stranger',
-        message:targetMarker+label+' this world',
-        created_at:g.created_at
-      };
-      var r=await fetch(rest('/rest/v1/'+state.cfg.GIFT_TABLE),{method:'POST',headers:headers({'Prefer':'return=minimal'}),body:JSON.stringify(dbGift)});
-      if(!r.ok)throw new Error(await r.text())
-    }catch(e){console.warn(e);toast('Gift shown locally. Ensure patch_gifts insert policy allows anon.')}
-  }
+
 }
 function impactGiftVisual(p,type){setTimeout(function(){var id=String(p.id).replace(/"/g,'\\"');var node=dom.patchLayer&&dom.patchLayer.querySelector('.patch-node[data-id="'+id+'"]');if(!node)return;node.classList.add('gift-impact-'+type);var fl=document.createElement('span');fl.className='gift-float';fl.textContent=type==='light'?'light left':type==='life'?'life planted':'shared breath';node.appendChild(fl);setTimeout(function(){node.classList.remove('gift-impact-'+type);if(fl&&fl.parentNode)fl.remove()},2700)},40)}
 function drawGiftLine(from,to,type){var path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('class','giftline '+(type||''));var fx=(from&&from._x)||CENTER.x,fy=(from&&from._y)||CENTER.y,tx=(to&&to._x)||CENTER.x,ty=(to&&to._y)||CENTER.y;path.setAttribute('d','M '+fx+' '+fy+' Q '+((fx+tx)/2)+' '+((fy+ty)/2-340)+' '+tx+' '+ty);dom.connections.appendChild(path);setTimeout(function(){path.remove()},3000)}
@@ -518,9 +517,12 @@ async function saveFragment(){
     /* SECURITY: linked to own patch only, never stranger; demo/local ids are never sent as UUID foreign keys */
     var ownerPatchId=state.pendingFragPatchId||state.myPatchId||null;ownerPatchId=validUuid(ownerPatchId)?ownerPatchId:null;
     var row={patch_id:ownerPatchId,city:city,country:country,lat:lat,lng:lng,title:title||('A '+kind+' under One Sky'),kind:kind,caption:caption||'a real place worth carrying forward',image_url:img,created_at:new Date().toISOString()};
+    try{
+      var response=await fetch(rest('/rest/v1/'+state.cfg.FRAGMENT_TABLE),{method:'POST',headers:headers({'Prefer':'return=minimal'}),body:JSON.stringify(row)});
+      if(!response.ok)throw new Error('HTTP '+response.status+' '+(await response.text()).slice(0,160));
+    }catch(e){console.warn(e);toast('Memory Place not confirmed. Your form is retained; check connection.');return}
     var local=Object.assign({id:'local-frag-'+Date.now()},row);state.localFragments.push(local);state.fragments.push(local);state.selectedFragmentId=local.id;
     renderAtlas();renderPatches();toast(kind==='sky-edition'?'Sky Edition added to the Atlas.':'Memory Place added to the Atlas.');burst(kind==='sky-edition'?'#baa5ff':'#ebc978');pushEvent('A place from '+shortPlace(city||'unknown')+' was carried forward.');
-    if(hasLive()){try{var r=await fetch(rest('/rest/v1/'+state.cfg.FRAGMENT_TABLE),{method:'POST',headers:headers({'Prefer':'return=minimal'}),body:JSON.stringify(row)});if(!r.ok)throw new Error(await r.text())}catch(e){console.warn(e);toast('Fragment shown locally. Check world_fragments table, RLS, and storage policies.')}}
     state.fragmentDataUrl='';state.pendingFragPatchId=null;state.geo=null;$('#fragmentTitle').value='';$('#fragmentCaption').value='';$('#fragmentPlace').value='';$('#fragmentPreview').style.display='none';
   }finally{
     state.savingFragment=false;if(btn){btn.disabled=false;btn.textContent=oldTxt||'Add to Atlas'}

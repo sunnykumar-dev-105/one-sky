@@ -1,0 +1,1715 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="referrer" content="no-referrer">
+<script src="./network.js"></script><link rel="icon" href="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%0A%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%3CradialGradient%20id%3D%22orb%22%20cx%3D%2240%25%22%20cy%3D%2232%25%22%20r%3D%2260%25%22%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fff8ea%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220.45%22%20stop-color%3D%22%2387e9ff%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2387e9ff%22%20stop-opacity%3D%220%22%2F%3E%0A%20%20%20%20%20%20%20%20%3C%2FradialGradient%3E%0A%20%20%20%20%20%20%20%20%3Cfilter%20id%3D%22glow%22%20x%3D%22-50%25%22%20y%3D%22-50%25%22%20width%3D%22200%25%22%20height%3D%22200%25%22%3E%0A%20%20%20%20%20%20%20%20%20%20%3CfeGaussianBlur%20stdDeviation%3D%222.2%22%2F%3E%0A%20%20%20%20%20%20%20%20%3C%2Ffilter%3E%0A%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%3Ccircle%20cx%3D%2232%22%20cy%3D%2230%22%20r%3D%2222%22%20fill%3D%22%2387e9ff%22%20opacity%3D%220.28%22%20filter%3D%22url(%23glow)%22%2F%3E%0A%20%20%20%20%20%20%3Ccircle%20cx%3D%2232%22%20cy%3D%2230%22%20r%3D%2218%22%20fill%3D%22url(%23orb)%22%2F%3E%0A%20%20%20%20%20%20%3Ccircle%20cx%3D%2226%22%20cy%3D%2224%22%20r%3D%225%22%20fill%3D%22%23fff8ea%22%20opacity%3D%220.78%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M10%2040%20C%2022%2047%2C%2042%2047%2C%2054%2040%22%20stroke%3D%22%23ffe8c8%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%20opacity%3D%220.85%22%2F%3E%0A%20%20%20%20%3C%2Fsvg%3E">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>One Sky — Act I · Witness</title>
+<meta name="description" content="One Sky Act I: turn your birthplace and birth year into a personal climate witness." />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='38%25' cy='30%25' r='62%25'%3E%3Cstop offset='0' stop-color='%23fff8d8'/%3E%3Cstop offset='.35' stop-color='%2387e9ff'/%3E%3Cstop offset='1' stop-color='%23112a46'/%3E%3C/radialGradient%3E%3Cfilter id='b'%3E%3CfeGaussianBlur stdDeviation='2.4'/%3E%3C/filter%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='24' fill='%2387e9ff' opacity='.23' filter='url(%23b)'/%3E%3Ccircle cx='32' cy='30' r='20' fill='url(%23g)'/%3E%3Cpath d='M11 36c11 8 31 8 42 0' stroke='%23ffe8c8' stroke-width='3.4' stroke-linecap='round' fill='none' opacity='.92'/%3E%3Ccircle cx='25' cy='22' r='5.5' fill='%23fff8d8' opacity='.72'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..760;1,9..144,300..650&family=Inter:wght@400;500;600;700;800&family=Spline+Sans+Mono:wght@400;500;600&family=Caveat:wght@500;600&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --ink:#030611;--ink2:#070b17;--ink3:#0d1528;--paper:#f7f1e5;--paper2:#ffe8c8;--muted:rgba(247,241,229,.70);--quiet:rgba(247,241,229,.48);--ghost:rgba(247,241,229,.28);
+  --line:rgba(247,241,229,.145);--line2:rgba(247,241,229,.285);--glass:rgba(5,8,18,.56);--glass2:rgba(7,11,24,.82);
+  --aqua:#87e9ff;--gold:#ffd99e;--amber:#ffb66e;--coral:#ff7b6b;--violet:#a991ff;--green:#92d58f;
+  --display:'Fraunces',Georgia,serif;--sans:'Inter',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--mono:'Spline Sans Mono',ui-monospace,monospace;--hand:'Caveat',cursive;
+  --ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.16,1,.3,1);--stage-pad-x:clamp(18px,4vw,64px);--stage-pad-y:clamp(18px,4.7vh,54px)
+}
+[data-theme="day"]{
+  --ink:#06101b;--ink2:#102033;--ink3:#182c42;--paper:#fff8ea;--paper2:#ffedc7;--muted:rgba(255,248,234,.78);--quiet:rgba(255,248,234,.58);--ghost:rgba(255,248,234,.34);
+  --line:rgba(255,248,234,.18);--line2:rgba(255,248,234,.34);--glass:rgba(8,16,28,.54);--glass2:rgba(10,20,34,.82)
+}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--ink);color:var(--paper);font-family:var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+button,input{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer}a{color:inherit}::selection{background:rgba(255,217,158,.26);color:var(--paper)}
+#app{height:100svh;min-height:100svh;position:relative;isolation:isolate;overflow:hidden;background:#030611}
+#ambientVideo{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-13;opacity:.34;filter:saturate(.95) contrast(1.08);pointer-events:none}
+#ambientVideo[hidden]{display:none}
+.sky{position:fixed;inset:0;z-index:-14;background:
+  radial-gradient(72vw 66vh at 72% 9%,rgba(135,233,255,.13),transparent 58%),
+  radial-gradient(58vw 60vh at 12% 78%,rgba(255,123,107,.16),transparent 62%),
+  radial-gradient(42vw 46vh at 72% 72%,rgba(169,145,255,.10),transparent 64%),
+  linear-gradient(180deg,#030611 0%,#071126 47%,#17254b 100%);transition:background 900ms var(--ease),filter 900ms var(--ease)}
+[data-theme="day"] .sky{background:
+  radial-gradient(70vw 58vh at 70% 8%,rgba(255,217,158,.28),transparent 58%),
+  radial-gradient(52vw 58vh at 12% 80%,rgba(255,123,107,.15),transparent 62%),
+  radial-gradient(54vw 48vh at 42% 20%,rgba(135,233,255,.18),transparent 64%),
+  linear-gradient(180deg,#0a1b2d 0%,#154163 55%,#6f563f 100%)}
+.sky:before{content:"";position:absolute;inset:-26%;opacity:.75;mix-blend-mode:screen;filter:blur(20px);background:conic-gradient(from 210deg at 52% 54%,transparent 0 18%,rgba(135,233,255,.14) 27%,transparent 40%,rgba(169,145,255,.16) 54%,transparent 65%,rgba(255,182,110,.18) 80%,transparent 100%);animation:aurora 20s var(--ease) infinite alternate;transform-origin:center}
+.sky:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 0,rgba(247,241,229,.05) 46%,transparent 62%),repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 1px,transparent 1px 88px);mask-image:linear-gradient(180deg,transparent,black 18%,black 72%,transparent);opacity:.34}
+@keyframes aurora{0%{transform:translate3d(-2%,-1%,0) rotate(-6deg) scale(1.04)}100%{transform:translate3d(2%,3%,0) rotate(7deg) scale(1.14)}}
+.stars{position:fixed;inset:0;z-index:-12;opacity:.75;pointer-events:none;background-image:radial-gradient(circle at 9% 21%,rgba(247,241,229,.72) 0 1px,transparent 1.5px),radial-gradient(circle at 22% 7%,rgba(135,233,255,.70) 0 1px,transparent 1.5px),radial-gradient(circle at 45% 18%,rgba(247,241,229,.45) 0 1px,transparent 1.5px),radial-gradient(circle at 72% 11%,rgba(247,241,229,.63) 0 1px,transparent 1.5px),radial-gradient(circle at 88% 29%,rgba(135,233,255,.58) 0 1px,transparent 1.5px);background-size:430px 390px;mask-image:linear-gradient(180deg,#000,rgba(0,0,0,.7) 58%,transparent 100%);animation:starDrift 42s linear infinite}
+[data-theme="day"] .stars{opacity:.22}
+@keyframes starDrift{to{background-position:430px 390px}}
+.horizon{position:fixed;left:-10vw;right:-10vw;bottom:-2vh;height:38vh;z-index:-11;background:radial-gradient(ellipse at center,rgba(135,233,255,.16),rgba(255,217,158,.09) 36%,transparent 72%);filter:blur(21px);opacity:.95;pointer-events:none}
+.orb{position:fixed;right:8vw;top:9vh;width:clamp(90px,14vw,178px);height:clamp(90px,14vw,178px);z-index:-10;border-radius:50%;background:radial-gradient(circle at 38% 34%,#fff8d5,#ffc976 35%,rgba(255,182,110,.25) 68%,transparent 73%);box-shadow:0 0 94px rgba(255,217,158,.34),0 0 230px rgba(255,123,107,.13);opacity:.86;transition:transform 800ms var(--ease),opacity 800ms var(--ease)}
+[data-theme="night"] .orb{transform:translateY(8px) scale(.76);background:radial-gradient(circle at 34% 30%,#fff8ea,#d8e8ff 33%,rgba(135,233,255,.19) 67%,transparent 73%);box-shadow:0 0 88px rgba(135,233,255,.28),0 0 220px rgba(169,145,255,.12)}
+.grain{position:fixed;inset:-40%;z-index:80;pointer-events:none;opacity:.055;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 170 170' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='170' height='170' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");animation:grain 7s steps(6) infinite}@keyframes grain{50%{transform:translate(-3%,2%)}100%{transform:translate(2%,-2%)}}
+.topbar{position:fixed;top:0;left:0;right:0;z-index:55;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:max(14px,env(safe-area-inset-top)) var(--stage-pad-x) 0;pointer-events:none}.brand,.navTools{pointer-events:auto}.brand{display:flex;gap:12px;align-items:center;min-width:0}.brandMark{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 42% 30%,var(--paper),var(--aqua) 25%,rgba(135,233,255,.13) 62%,transparent 66%);box-shadow:0 0 36px rgba(135,233,255,.28);position:relative;flex:none}.brandMark:after{content:"";position:absolute;left:7px;right:7px;top:19px;height:1px;background:linear-gradient(90deg,transparent,var(--paper2),transparent);opacity:.74}.brand strong{font-family:var(--display);font-weight:500;font-size:clamp(22px,2.2vw,31px);letter-spacing:-.055em;line-height:1}.brand span{display:block;margin-top:2px;color:var(--quiet);font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase}.navTools{display:flex;gap:9px;align-items:center;justify-content:flex-end}.progress{display:flex;gap:6px;padding:8px 10px;border:1px solid var(--line);border-radius:999px;background:rgba(3,6,17,.38);backdrop-filter:blur(16px)}.dot{width:7px;height:7px;border-radius:50%;background:rgba(247,241,229,.24);transition:width .32s var(--ease),background .32s var(--ease),box-shadow .32s var(--ease)}.dot.on{width:22px;background:var(--paper2);box-shadow:0 0 18px rgba(255,217,158,.52)}
+.themeToggle{display:inline-grid;grid-template-columns:1fr 1fr;gap:2px;align-items:center;padding:4px;border:1px solid var(--line2);border-radius:999px;background:rgba(3,6,17,.50);backdrop-filter:blur(18px);box-shadow:0 16px 48px rgba(0,0,0,.22)}.themeToggle button{width:35px;height:31px;border-radius:999px;display:grid;place-items:center;color:var(--quiet);transition:background .25s var(--ease),color .25s var(--ease),transform .25s var(--ease),box-shadow .25s var(--ease)}.themeToggle button:hover{color:var(--paper);transform:translateY(-1px)}[data-theme="night"] #nightBtn,[data-theme="day"] #dayBtn{background:linear-gradient(135deg,rgba(247,241,229,.92),rgba(135,233,255,.74));color:#07111c;box-shadow:0 6px 20px rgba(135,233,255,.22)}
+.stage{height:100svh;min-height:100svh;position:relative;z-index:5;padding:calc(var(--stage-pad-y) + 52px) var(--stage-pad-x) calc(var(--stage-pad-y) + env(safe-area-inset-bottom));display:grid;place-items:center}.scene{position:absolute;inset:0;padding:calc(var(--stage-pad-y) + 52px) var(--stage-pad-x) calc(var(--stage-pad-y) + env(safe-area-inset-bottom));display:grid;align-items:center;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(18px) scale(.992);filter:blur(8px);transition:opacity .62s var(--spring),transform .62s var(--spring),filter .62s var(--spring),visibility .62s}.scene.active{opacity:1;visibility:visible;pointer-events:auto;transform:none;filter:none}.scene.exit{opacity:0;transform:translateY(-14px) scale(.99);filter:blur(10px)}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--aqua);margin-bottom:16px}.heroGrid{width:min(1180px,100%);margin:auto;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(300px,.72fr);gap:clamp(30px,6vw,90px);align-items:center}.headline{font-family:var(--display);font-weight:320;font-size:clamp(54px,8.2vw,116px);line-height:.88;letter-spacing:-.078em;margin:0;color:#fff7ea;text-shadow:0 30px 86px rgba(0,0,0,.44);text-wrap:balance}.headline em{font-style:italic;color:var(--paper2)}.lede{font-family:var(--display);font-style:italic;font-weight:300;color:var(--muted);font-size:clamp(18px,2.3vw,25px);line-height:1.45;max-width:44ch;margin:24px 0 0}.micro{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--quiet);margin-top:18px;line-height:1.6}.actions{display:flex;gap:11px;align-items:center;flex-wrap:wrap;margin-top:30px}.pill{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 23px;border-radius:999px;border:1px solid rgba(247,241,229,.24);background:linear-gradient(135deg,rgba(255,182,110,.23),rgba(135,233,255,.09) 56%,rgba(247,241,229,.04));color:var(--paper);font-size:14px;font-weight:760;position:relative;overflow:hidden;box-shadow:0 18px 54px -34px rgba(255,182,110,.92),inset 0 1px 0 rgba(255,255,255,.12);transition:border-color .35s var(--ease),background .35s var(--ease),transform .35s var(--ease),box-shadow .35s var(--ease),opacity .25s}.pill:hover,.pill:focus-visible{transform:translateY(-1px);border-color:rgba(255,217,158,.72);background:linear-gradient(135deg,rgba(255,182,110,.34),rgba(135,233,255,.14) 56%,rgba(247,241,229,.08));box-shadow:0 22px 70px -34px rgba(255,182,110,1),0 0 0 5px rgba(255,182,110,.07)}.pill.primary{background:linear-gradient(135deg,rgba(255,248,234,.96),rgba(135,233,255,.82));color:#07111c;border-color:transparent}.pill.subtle{background:rgba(247,241,229,.055)}.pill[disabled]{opacity:.46;cursor:not-allowed;transform:none}.arr{transition:transform .3s var(--ease)}.pill:hover .arr{transform:translateX(4px)}
+.signalCard{min-height:430px;border-radius:36px;padding:26px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(247,241,229,.10),rgba(247,241,229,.035));box-shadow:0 36px 130px -62px rgba(0,0,0,.94),inset 0 1px 0 rgba(255,255,255,.11);backdrop-filter:blur(22px);position:relative;overflow:hidden}.signalCard:before{content:"";position:absolute;inset:-44%;background:conic-gradient(from 120deg,transparent,rgba(135,233,255,.16),transparent 32%,rgba(255,182,110,.20),transparent 68%,rgba(169,145,255,.15),transparent);animation:slowSpin 16s linear infinite;opacity:.86}.signalCard:after{content:"";position:absolute;inset:1px;border-radius:35px;background:linear-gradient(180deg,rgba(5,8,18,.42),rgba(5,8,18,.76));z-index:0}@keyframes slowSpin{to{transform:rotate(1turn)}}.signalInner{position:relative;z-index:1;height:100%;display:grid;grid-template-rows:auto 1fr auto;gap:20px}.signalTop,.signalBottom{display:flex;align-items:center;justify-content:space-between;color:var(--quiet);font-family:var(--mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase}.liveDot{width:8px;height:8px;border-radius:50%;background:var(--aqua);box-shadow:0 0 0 6px rgba(135,233,255,.10),0 0 24px rgba(135,233,255,.78);display:inline-block;margin-right:9px;animation:pulseDot 1.8s ease-in-out infinite}@keyframes pulseDot{50%{transform:scale(.72);opacity:.58}}.orbital{align-self:center;justify-self:center;position:relative;width:min(258px,62vw);height:min(258px,62vw);display:grid;place-items:center}.orbital:before,.orbital:after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid rgba(247,241,229,.16);box-shadow:inset 0 0 45px rgba(135,233,255,.08),0 0 90px rgba(255,182,110,.12)}.orbital:before{animation:orbitTilt 8s var(--ease) infinite alternate}.orbital:after{inset:28px;border-color:rgba(255,182,110,.22);transform:rotateX(72deg) rotateZ(20deg);animation:orbitSpin 14s linear infinite}@keyframes orbitTilt{to{transform:rotateX(63deg) rotateZ(-20deg)}}@keyframes orbitSpin{to{transform:rotateX(72deg) rotateZ(380deg)}}.planet{width:128px;height:128px;border-radius:50%;background:radial-gradient(circle at 32% 22%,#fff4d4 0 8%,#ffb66e 22%,#b9574f 48%,#111a32 72%);box-shadow:inset -20px -18px 44px rgba(0,0,0,.36),0 0 52px rgba(255,182,110,.28);animation:planetBreath 6s ease-in-out infinite;position:relative;z-index:1}.planet:after{content:"";position:absolute;inset:-18px;border-radius:50%;background:radial-gradient(circle,rgba(255,182,110,.18),transparent 70%);filter:blur(10px)}@keyframes planetBreath{50%{transform:scale(1.045)}}.miniStats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.miniStat{border:1px solid rgba(247,241,229,.12);background:rgba(247,241,229,.045);border-radius:18px;padding:13px 14px}.miniStat b{font-family:var(--display);font-weight:410;font-size:24px;color:var(--paper2);display:block;line-height:1}.miniStat span{font-family:var(--mono);font-size:9px;color:var(--quiet);text-transform:uppercase;letter-spacing:.12em}
+.formShell{width:min(950px,100%);margin:auto;display:grid;grid-template-columns:minmax(0,.9fr) minmax(320px,1fr);gap:clamp(24px,5vw,64px);align-items:center}.formCopy h2,.sectionTitle{font-family:var(--display);font-size:clamp(42px,6vw,76px);font-weight:330;line-height:.94;letter-spacing:-.06em;margin:0;text-wrap:balance}.formCopy p,.sectionText{color:var(--muted);line-height:1.62;font-size:clamp(15px,1.45vw,18px);max-width:54ch}.witnessForm{position:relative;border-radius:34px;padding:clamp(23px,4vw,42px);background:linear-gradient(180deg,rgba(247,241,229,.10),rgba(247,241,229,.035));border:1px solid var(--line);box-shadow:0 34px 120px -58px rgba(0,0,0,.92),inset 0 1px 0 rgba(255,255,255,.10);backdrop-filter:blur(22px)}.witnessForm:before{content:"Live climate witness";display:block;font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:rgba(135,233,255,.72);margin-bottom:24px}.field{margin-bottom:24px;position:relative}.field label{display:block;font-family:var(--display);font-weight:330;font-size:clamp(23px,3.2vw,34px);line-height:1.18;color:var(--paper);margin-bottom:14px;letter-spacing:-.025em}.inp{width:100%;background:rgba(3,6,17,.26);border:1px solid rgba(247,241,229,.15);border-radius:18px;color:var(--paper);font-size:17px;padding:16px 17px;outline:none;transition:border-color .3s var(--ease),background .3s var(--ease),box-shadow .3s var(--ease)}.inp:focus{border-color:rgba(135,233,255,.56);box-shadow:0 0 0 5px rgba(135,233,255,.08);background:rgba(3,6,17,.38)}.hint{font-size:12px;line-height:1.45;color:var(--quiet);margin-top:9px;min-height:18px}.suggestions{list-style:none;position:absolute;left:0;right:0;top:calc(100% - 3px);z-index:22;margin:0;padding:7px;background:rgba(5,8,18,.94);border:1px solid rgba(247,241,229,.17);border-radius:18px;box-shadow:0 20px 80px rgba(0,0,0,.44);max-height:210px;overflow:auto;backdrop-filter:blur(18px)}.suggestions:empty{display:none}.suggestions li{padding:12px 13px;border-radius:12px;color:var(--muted);cursor:pointer;font-size:14px}.suggestions li:hover{background:rgba(247,241,229,.08);color:var(--paper)}.formRow{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.sourceLine{margin-top:18px;color:var(--quiet);font-size:12px;line-height:1.55}.sourceLine a{color:var(--paper2);text-decoration:none;border-bottom:1px solid rgba(255,232,200,.28)}
+.loadingCard{width:min(720px,100%);margin:auto;text-align:center;border-radius:34px;padding:clamp(30px,5vw,56px);background:linear-gradient(180deg,rgba(247,241,229,.10),rgba(247,241,229,.035));border:1px solid var(--line);box-shadow:0 40px 140px rgba(0,0,0,.38);backdrop-filter:blur(24px)}.loaderOrb{width:110px;height:110px;border-radius:50%;margin:0 auto 24px;background:radial-gradient(circle at 38% 34%,var(--paper),var(--aqua) 26%,rgba(135,233,255,.12) 62%,transparent 68%);box-shadow:0 0 48px rgba(135,233,255,.32);position:relative;animation:planetBreath 4s ease-in-out infinite}.loaderOrb:after{content:"";position:absolute;inset:48% -16%;height:2px;background:linear-gradient(90deg,transparent,var(--paper2),transparent);transform:rotate(-7deg)}
+.witnessGrid{width:min(1220px,100%);margin:auto;display:grid;grid-template-columns:minmax(0,.88fr) minmax(390px,1fr);gap:clamp(18px,3vw,34px);align-items:stretch}.storyPanel,.dataPanel,.thresholdCard,.bridgeCard{border:1px solid var(--line);background:linear-gradient(180deg,rgba(247,241,229,.095),rgba(247,241,229,.032));border-radius:32px;box-shadow:0 34px 120px rgba(0,0,0,.26),inset 0 1px 0 rgba(255,255,255,.08);backdrop-filter:blur(22px)}.storyPanel{padding:clamp(22px,3.4vw,40px);display:flex;flex-direction:column;justify-content:space-between;min-height:min(620px,calc(100svh - 160px))}.storyPanel h2{font-family:var(--display);font-size:clamp(39px,5.4vw,72px);font-weight:330;line-height:.94;letter-spacing:-.06em;margin:0 0 18px;text-wrap:balance}.storyPanel .placeLine{color:var(--aqua);font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:14px}.witnessLines{display:grid;gap:12px;margin-top:22px}.wLine{display:flex;gap:12px;align-items:flex-start;color:var(--muted);line-height:1.48}.wLine b{font-family:var(--display);font-size:clamp(28px,3.8vw,46px);font-weight:410;color:var(--paper2);line-height:1;margin-top:2px}.wLine span{display:block}.postcardMini{margin-top:22px;border:1px solid rgba(255,217,158,.22);border-radius:22px;padding:16px;background:rgba(255,217,158,.07)}.postcardMini strong{font-family:var(--display);font-weight:430;font-size:21px}.postcardMini p{margin:7px 0 0;color:var(--muted);font-size:13px;line-height:1.48}.dataPanel{padding:clamp(17px,2.4vw,26px);min-height:min(620px,calc(100svh - 160px));display:grid;grid-template-rows:auto auto 1fr auto;gap:14px}.lensTabs{display:flex;gap:8px;flex-wrap:wrap}.lensTabs button{border:1px solid rgba(247,241,229,.13);background:rgba(247,241,229,.045);border-radius:999px;padding:9px 11px;color:var(--muted);font-size:12px;font-weight:760;transition:background .25s var(--ease),border-color .25s var(--ease),color .25s var(--ease)}.lensTabs button.active{background:linear-gradient(135deg,rgba(255,248,234,.94),rgba(135,233,255,.78));color:#07111c;border-color:transparent}.lensHeadline{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:start}.lensHeadline h3{font-family:var(--display);font-weight:380;font-size:clamp(26px,3.3vw,42px);line-height:1;letter-spacing:-.045em;margin:0}.lensHeadline p{margin:8px 0 0;color:var(--muted);line-height:1.48;font-size:13px}.deltaBadge{border:1px solid rgba(255,217,158,.25);border-radius:18px;padding:11px 12px;background:rgba(255,217,158,.08);text-align:right;min-width:96px}.deltaBadge b{font-family:var(--display);font-size:28px;font-weight:430;color:var(--paper2);line-height:1}.deltaBadge span{display:block;font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:.12em;color:var(--quiet);margin-top:4px}.chartWrap{position:relative;min-height:250px;border:1px solid rgba(247,241,229,.105);border-radius:24px;background:rgba(3,6,17,.28);overflow:hidden;padding:12px}#chart{width:100%;height:100%;min-height:225px;display:block}.chartCap{display:flex;justify-content:space-between;color:var(--quiet);font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.11em;margin-top:8px}.metricGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.metric{border:1px solid rgba(247,241,229,.105);border-radius:17px;padding:10px;background:rgba(247,241,229,.042);min-height:72px}.metric b{display:block;font-family:var(--display);font-size:22px;font-weight:410;color:var(--paper2);line-height:1}.metric span{display:block;margin-top:6px;font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--quiet);line-height:1.35}.dataActions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}.tiny{font-size:11px;color:var(--quiet);line-height:1.4}.tip{position:fixed;z-index:90;padding:8px 10px;border:1px solid rgba(255,217,158,.32);border-radius:11px;background:rgba(3,6,17,.84);backdrop-filter:blur(12px);color:var(--paper);font-family:var(--mono);font-size:11px;pointer-events:none;opacity:0;transform:translate(-50%,-130%);transition:opacity .2s var(--ease);box-shadow:0 18px 50px rgba(0,0,0,.38)}
+.thresholdShell,.bridgeShell{width:min(980px,100%);margin:auto}.thresholdCard,.bridgeCard{padding:clamp(26px,5vw,58px);text-align:center}.thresholdCard h2,.bridgeCard h2{font-family:var(--display);font-size:clamp(42px,6.4vw,86px);font-weight:330;line-height:.92;letter-spacing:-.065em;margin:0}.thresholdCard h2 em,.bridgeCard h2 em{font-style:italic;color:var(--paper2)}.thresholdLead{max-width:720px;margin:18px auto 0;color:var(--muted);font-size:clamp(16px,1.6vw,20px);line-height:1.58}.guardrail{margin:28px auto 24px;max-width:760px;display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center}.guardrail .side{border:1px solid rgba(247,241,229,.12);border-radius:22px;padding:17px;background:rgba(247,241,229,.045);text-align:left}.guardrail small{font-family:var(--mono);font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--quiet)}.guardrail b{display:block;font-family:var(--display);font-size:26px;color:var(--paper2);font-weight:390;margin-top:6px}.guardLine{width:2px;height:120px;background:linear-gradient(180deg,transparent,var(--paper2),var(--aqua),transparent);box-shadow:0 0 28px rgba(255,217,158,.5)}.riskChips{display:flex;gap:9px;flex-wrap:wrap;justify-content:center}.riskChips span{border:1px solid rgba(247,241,229,.14);border-radius:999px;padding:9px 12px;background:rgba(247,241,229,.05);color:var(--muted);font-size:12px;font-weight:700}.bridgeCard .quote{font-family:var(--display);font-style:italic;color:var(--muted);font-size:clamp(19px,2.4vw,28px);line-height:1.35;max-width:760px;margin:20px auto 0}.handoffCard{margin:28px auto 0;max-width:720px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.handoffCard div{border:1px solid rgba(247,241,229,.12);border-radius:20px;padding:14px;background:rgba(247,241,229,.043);text-align:left}.handoffCard small{display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--quiet);margin-bottom:7px}.handoffCard b{font-size:13px;font-weight:700;color:var(--paper)}
+.modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:22px;background:rgba(3,6,17,.70);backdrop-filter:blur(22px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .32s var(--ease),visibility .32s}.modal.open{opacity:1;visibility:visible;pointer-events:auto}.postcard{width:min(980px,100%);min-height:min(620px,calc(100svh - 52px));border:1px solid var(--line2);border-radius:36px;background:linear-gradient(180deg,rgba(8,13,27,.72),rgba(5,8,18,.90));box-shadow:0 44px 160px rgba(0,0,0,.60);overflow:hidden;position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,.74fr)}.postVisual{position:relative;background:
+  radial-gradient(42vw 36vh at 72% 26%,rgba(135,233,255,.14),transparent 68%),
+  radial-gradient(38vw 34vh at 18% 76%,rgba(255,123,107,.16),transparent 70%),
+  linear-gradient(180deg,#071126,#101a2c 60%,#342b27);overflow:hidden}.postVisual:before{content:"";position:absolute;inset:0;background:var(--post-img,none);background-size:cover;background-position:center;opacity:.92}.postVisual:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,6,17,.08),rgba(3,6,17,.55)),linear-gradient(180deg,transparent,rgba(3,6,17,.40))}.postVisual.coastal{--tone:#87e9ff}.postVisual.heat{--tone:#ffb66e}.postVisual.dry{--tone:#ffd99e}.postVisual.rain{--tone:#87e9ff}.postVisual.general{--tone:#a991ff}.postVisual i{position:absolute;left:10%;right:10%;bottom:24%;height:2px;background:linear-gradient(90deg,transparent,var(--tone),var(--paper2),transparent);z-index:2;box-shadow:0 0 30px var(--tone)}.postCopy{padding:clamp(24px,4vw,44px);display:flex;flex-direction:column;justify-content:space-between}.close{position:absolute;right:16px;top:14px;z-index:3;width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:rgba(3,6,17,.52);backdrop-filter:blur(12px);font-size:24px;line-height:1}.postCopy h2{font-family:var(--display);font-size:clamp(35px,4.7vw,62px);line-height:.94;letter-spacing:-.06em;font-weight:340;margin:0}.postCopy p{color:var(--muted);line-height:1.62}.postCopy .stamp{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.18em;color:var(--aqua);margin-bottom:14px}.postMini{font-family:var(--hand);font-size:26px;color:var(--paper2);line-height:1.05;transform:rotate(-1.4deg)}
+.foot{position:fixed;left:var(--stage-pad-x);right:var(--stage-pad-x);bottom:10px;z-index:52;display:flex;justify-content:space-between;gap:12px;align-items:center;color:rgba(247,241,229,.40);font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;pointer-events:none}.foot a{pointer-events:auto;text-decoration:none;border-bottom:1px solid rgba(247,241,229,.18)}
+@media (max-width:920px){html,body,#app{overflow:hidden}.topbar{padding-top:max(12px,env(safe-area-inset-top))}.brand span,.progress{display:none}.stage,.scene{padding-top:82px;overflow-y:auto;align-items:start}.heroGrid,.formShell,.witnessGrid,.postcard{grid-template-columns:1fr}.signalCard{display:none}.headline{font-size:clamp(48px,15vw,84px)}.formCopy{display:none}.witnessGrid{height:auto}.storyPanel,.dataPanel{min-height:unset}.metricGrid{grid-template-columns:repeat(2,1fr)}.handoffCard{grid-template-columns:1fr}.guardrail{grid-template-columns:1fr}.guardLine{width:100%;height:2px}.postcard{min-height:calc(100svh - 44px)}.postVisual{min-height:240px}.foot{display:none}}
+@media (max-width:520px){.navTools{gap:6px}.themeToggle button{width:31px;height:29px}.brandMark{width:34px;height:34px}.brand strong{font-size:21px}.actions,.dataActions{align-items:stretch}.pill{width:100%}.witnessForm,.storyPanel,.dataPanel,.thresholdCard,.bridgeCard{border-radius:26px}.scene{padding-left:14px;padding-right:14px}.metricGrid{grid-template-columns:1fr 1fr}.lensHeadline{grid-template-columns:1fr}.deltaBadge{text-align:left}.topbar{padding-left:14px;padding-right:14px}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.scene{filter:none}.sky:before{display:none}}
+
+/* Surgical polish v3: fix long metric overlap and compact witness screen on shorter viewports. CSS-only; no JS/data/handoff changes. */
+.wLine{
+  grid-template-columns:minmax(128px,128px) minmax(0,1fr);
+  gap:16px;
+}
+.wLine b{
+  width:auto;
+  min-width:128px;
+  max-width:128px;
+  white-space:nowrap;
+  font-size:clamp(27px,2.75vw,39px);
+  letter-spacing:-.025em;
+}
+.wLine span{
+  min-width:0;
+  padding-top:.12em;
+}
+@media (max-width:1280px){
+  .wLine{grid-template-columns:minmax(124px,124px) minmax(0,1fr);gap:14px;}
+  .wLine b{min-width:124px;max-width:124px;font-size:clamp(26px,2.55vw,37px);}
+}
+@media (max-width:920px){
+  .wLine{grid-template-columns:minmax(112px,112px) minmax(0,1fr);gap:12px;}
+  .wLine b{min-width:112px;max-width:112px;font-size:clamp(25px,8vw,36px);}
+}
+@media (max-width:520px){
+  .wLine{grid-template-columns:minmax(96px,96px) minmax(0,1fr);gap:10px;}
+  .wLine b{min-width:96px;max-width:96px;font-size:clamp(24px,9vw,32px);}
+  .wLine span{font-size:13.5px;line-height:1.42;}
+}
+@media (min-width:921px) and (max-height:820px){
+  .scene{padding-top:78px;padding-bottom:18px;}
+  .witnessGrid{width:min(1460px,calc(100vw - 58px));gap:clamp(16px,2vw,28px);align-items:center;}
+  .storyPanel,.dataPanel{min-height:auto;max-height:calc(100svh - 104px);}
+  .storyPanel{padding:clamp(17px,2vw,26px);}
+  .storyPanel h2{font-size:clamp(31px,3.85vw,50px);line-height:.98;margin-bottom:11px;}
+  .storyPanel .placeLine{font-size:10px;margin-bottom:9px;}
+  .storyPanel p{font-size:clamp(13px,1.05vw,15px);line-height:1.44;}
+  .witnessLines{gap:5px;margin-top:10px;}
+  .wLine{grid-template-columns:minmax(118px,118px) minmax(0,1fr);gap:12px;}
+  .wLine b{min-width:118px;max-width:118px;font-size:clamp(24px,2.35vw,33px);}
+  .wLine span{font-size:clamp(13px,1.12vw,15px);line-height:1.38;}
+  .postcardMini{margin-top:10px;padding:11px 13px;border-radius:18px;}
+  .postcardMini strong{font-size:17px;}
+  .postcardMini p{font-size:11.5px;margin-top:4px;}
+  .storyPanel .actions{gap:8px;margin-top:12px;}
+  .storyPanel .pill{padding:12px 18px;font-size:13px;}
+  .dataPanel{padding:clamp(14px,1.7vw,20px);gap:9px;}
+  .lensTabs button{padding:8px 10px;font-size:11px;}
+  .lensHeadline h3{font-size:clamp(24px,2.6vw,34px);}
+  .lensHeadline p{font-size:12.5px;line-height:1.38;margin-top:6px;}
+  .deltaBadge{padding:9px 10px;min-width:86px;}
+  .deltaBadge b{font-size:24px;}
+  .chartWrap{min-height:185px;padding:10px;border-radius:22px;}
+  #chart{min-height:165px;}
+  .metric{min-height:58px;padding:8px;}
+  .metric b{font-size:18px;}
+  .metric span{font-size:7.5px;line-height:1.2;}
+  .dataActions .pill{padding:10px 14px;font-size:12px;}
+}
+
+</style>
+
+<style id="one-sky-act1-viewport-polish-v2">
+/* Surgical polish v2: witness viewport, aligned evidence lines, readable display type, postcard fallback art. */
+.headline,
+.formCopy h2,.sectionTitle,
+.storyPanel h2,
+.thresholdCard h2,.bridgeCard h2,
+.postCopy h2{
+  letter-spacing:-.038em;
+  word-spacing:.065em;
+  overflow-wrap:normal;
+}
+.headline{line-height:.94;max-width:13.2ch;}
+.formCopy h2,.sectionTitle{line-height:.99;}
+.storyPanel h2{font-size:clamp(36px,4.6vw,62px);line-height:.99;max-width:12.8ch;}
+.thresholdCard h2,.bridgeCard h2{line-height:.98;}
+.witnessGrid{
+  width:min(1420px,calc(100vw - 112px));
+  grid-template-columns:minmax(560px,.98fr) minmax(560px,1.02fr);
+  gap:clamp(22px,2.6vw,42px);
+}
+.storyPanel,.dataPanel{min-height:min(555px,calc(100svh - 142px));}
+.storyPanel{padding:clamp(18px,2.55vw,32px);}
+.dataPanel{padding:clamp(16px,2.1vw,24px);gap:12px;}
+.storyPanel .placeLine{margin-bottom:12px;}
+.storyPanel p{font-size:clamp(14px,1.22vw,17px);line-height:1.54;}
+.witnessLines{gap:8px;margin-top:16px;}
+.wLine{
+  display:grid;
+  grid-template-columns:88px minmax(0,1fr);
+  gap:14px;
+  align-items:start;
+}
+.wLine b{
+  width:88px;
+  text-align:right;
+  font-size:clamp(28px,3.05vw,42px);
+  line-height:.96;
+  margin-top:0;
+  font-variant-numeric:tabular-nums;
+}
+.wLine span{padding-top:.18em;max-width:40ch;}
+.postcardMini{margin-top:16px;padding:14px;border-radius:20px;}
+.postcardMini strong{font-size:19px;}
+.postcardMini p{font-size:12.5px;}
+.lensHeadline h3{font-size:clamp(27px,2.9vw,40px);letter-spacing:-.035em;word-spacing:.045em;}
+.chartWrap{min-height:215px;}
+#chart{min-height:198px;}
+.metricGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;}
+.metric{padding:9px;min-height:66px;}
+.metric b{font-size:20px;}
+.metric span{font-size:8px;line-height:1.25;}
+.dataActions{gap:8px;}
+body:has(#sWitness.active) .foot{opacity:0;}
+.postcard{width:min(1120px,calc(100vw - 72px));grid-template-columns:minmax(0,1.18fr) minmax(360px,.74fr);}
+.postVisual{
+  background:
+    radial-gradient(55vw 40vh at 68% 24%,rgba(135,233,255,.18),transparent 66%),
+    radial-gradient(44vw 36vh at 15% 82%,rgba(255,123,107,.18),transparent 70%),
+    linear-gradient(180deg,#061426 0%,#101a2d 58%,#302625 100%);
+}
+.postVisual:before{
+  content:"";position:absolute;inset:0;
+  background-image:
+    var(--post-img),
+    radial-gradient(closest-side at 76% 20%,rgba(255,248,224,.24),transparent 72%),
+    linear-gradient(165deg,transparent 0 44%,rgba(135,233,255,.14) 45% 46%,transparent 47%),
+    linear-gradient(180deg,transparent 0 62%,rgba(4,7,16,.28) 63%),
+    radial-gradient(80% 34% at 50% 78%,rgba(135,233,255,.18),transparent 72%);
+  background-size:cover,auto,auto,auto,auto;
+  background-position:center;
+  opacity:.94;
+}
+.postVisual:after{
+  content:"";position:absolute;inset:0;
+  background:
+    linear-gradient(90deg,rgba(3,6,17,.04),rgba(3,6,17,.50)),
+    linear-gradient(180deg,transparent,rgba(3,6,17,.42));
+}
+.postVisual i{bottom:23%;height:2px;}
+.postVisual i:before{
+  content:"";position:absolute;left:8%;right:8%;bottom:28px;height:92px;
+  background:linear-gradient(180deg,transparent,rgba(3,6,17,.18)),
+    linear-gradient(135deg,transparent 0 38%,rgba(247,241,229,.10) 39% 41%,transparent 42%),
+    radial-gradient(ellipse at 30% 100%,rgba(255,217,158,.20),transparent 58%);
+  clip-path:polygon(0 78%,12% 68%,22% 74%,34% 58%,48% 70%,62% 52%,78% 67%,100% 55%,100% 100%,0 100%);
+  opacity:.86;filter:blur(.2px);
+}
+.postVisual.coastal i:before{clip-path:polygon(0 72%,16% 67%,28% 71%,42% 63%,58% 70%,76% 64%,100% 69%,100% 100%,0 100%);background:linear-gradient(180deg,transparent,rgba(3,6,17,.18)),radial-gradient(ellipse at 50% 100%,rgba(135,233,255,.26),transparent 62%);}
+.postVisual.heat i:before{background:linear-gradient(180deg,transparent,rgba(3,6,17,.14)),radial-gradient(ellipse at 42% 100%,rgba(255,182,110,.24),transparent 62%);}
+.postVisual.dry i:before{background:linear-gradient(180deg,transparent,rgba(3,6,17,.16)),radial-gradient(ellipse at 46% 100%,rgba(255,217,158,.24),transparent 62%);}
+.postVisual.rain i:before{background:linear-gradient(180deg,transparent,rgba(3,6,17,.16)),repeating-linear-gradient(112deg,transparent 0 18px,rgba(135,233,255,.18) 19px 20px),radial-gradient(ellipse at 46% 100%,rgba(135,233,255,.22),transparent 62%);}
+.postCopy h2{
+  font-size:clamp(34px,3.65vw,54px);
+  line-height:1.01;
+  letter-spacing:-.035em;
+  word-spacing:.055em;
+  overflow-wrap:anywhere;
+  max-width:100%;
+}
+.postCopy{padding:clamp(24px,3.2vw,40px);}
+@media (max-width:1280px){
+  .witnessGrid{width:min(1240px,calc(100vw - 54px));grid-template-columns:minmax(0,.96fr) minmax(500px,1fr);}
+  .storyPanel h2{font-size:clamp(34px,4.25vw,58px);}
+  .wLine{grid-template-columns:80px minmax(0,1fr);gap:12px}.wLine b{width:80px;font-size:clamp(27px,3vw,39px)}
+}
+@media (max-width:920px){
+  .headline{max-width:none;}
+  .witnessGrid{width:100%;grid-template-columns:1fr;}
+  .postcard{width:min(980px,100%);grid-template-columns:1fr;}
+  .postCopy h2{font-size:clamp(32px,9vw,50px);}
+}
+</style>
+
+<style id="one-sky-act1-evidence-overlap-fix-v4">
+/* Surgical v4: evidence-number alignment only. JS/data/buttons/handoff untouched.
+   Fixes long values such as +0.9°C / +1.6°C overlapping the explanatory text. */
+#witnessLines{width:100%;}
+#witnessLines .wLine{
+  display:grid !important;
+  grid-template-columns:minmax(8.6ch,8.6ch) minmax(0,1fr) !important;
+  column-gap:18px !important;
+  align-items:start !important;
+}
+#witnessLines .wLine b{
+  width:auto !important;
+  min-width:0 !important;
+  max-width:none !important;
+  justify-self:end !important;
+  text-align:right !important;
+  white-space:nowrap !important;
+  font-variant-numeric:tabular-nums !important;
+  line-height:.94 !important;
+  letter-spacing:-.025em !important;
+}
+#witnessLines .wLine span{
+  display:block !important;
+  min-width:0 !important;
+  padding-top:.16em !important;
+  max-width:46ch !important;
+  overflow-wrap:normal !important;
+}
+@media (min-width:921px) and (max-height:820px){
+  #witnessLines .wLine{grid-template-columns:minmax(8.4ch,8.4ch) minmax(0,1fr) !important;column-gap:16px !important;}
+  #witnessLines .wLine b{font-size:clamp(24px,2.35vw,33px) !important;}
+}
+@media (max-width:1280px){
+  #witnessLines .wLine{grid-template-columns:minmax(8.8ch,8.8ch) minmax(0,1fr) !important;column-gap:16px !important;}
+}
+@media (max-width:920px){
+  #witnessLines .wLine{grid-template-columns:minmax(7.6ch,7.6ch) minmax(0,1fr) !important;column-gap:14px !important;}
+  #witnessLines .wLine b{font-size:clamp(26px,7.2vw,38px) !important;}
+}
+@media (max-width:560px){
+  #witnessLines .wLine{grid-template-columns:minmax(7.2ch,7.2ch) minmax(0,1fr) !important;column-gap:12px !important;}
+  #witnessLines .wLine b{font-size:clamp(23px,7.8vw,32px) !important;}
+  #witnessLines .wLine span{font-size:13.5px !important;line-height:1.42 !important;}
+}
+</style>
+
+<style id="one-sky-act1-two-step-witness-v5">
+/* Surgical v5: split the witness reveal into two viewport-safe steps.
+   Step 1 = story + evidence + postcard/guardrail actions. Step 2 = climate lenses + graph.
+   Climate data, Open-Meteo logic, Act II handoff, localStorage payloads, and calculations are unchanged. */
+.witnessGrid.storyOnly{
+  width:min(1060px,calc(100vw - 72px)) !important;
+  grid-template-columns:minmax(0,1fr) !important;
+  justify-content:center !important;
+  align-items:center !important;
+}
+.storyOnly .storyPanel{
+  min-height:auto !important;
+  max-height:calc(100svh - 124px) !important;
+  overflow:auto !important;
+  padding:clamp(26px,3.2vw,44px) !important;
+}
+.storyOnly .storyPanel h2{
+  max-width:12.5ch !important;
+  font-size:clamp(48px,6.2vw,82px) !important;
+  line-height:.98 !important;
+}
+.storyOnly #witnessLines{
+  max-width:820px !important;
+}
+.storyOnly #witnessLines .wLine{
+  grid-template-columns:minmax(9.2ch,9.2ch) minmax(0,1fr) !important;
+  column-gap:22px !important;
+}
+.storyOnly #witnessLines .wLine b{
+  font-size:clamp(34px,4.1vw,56px) !important;
+}
+.storyOnly #witnessLines .wLine span{
+  max-width:58ch !important;
+  padding-top:.28em !important;
+}
+.witnessActions{
+  align-items:center;
+}
+.dataShell{
+  width:min(1180px,calc(100vw - 72px));
+  margin:auto;
+  display:grid;
+  place-items:center;
+}
+.dataShell .dataPanel{
+  width:100%;
+  min-height:min(650px,calc(100svh - 142px)) !important;
+  max-height:calc(100svh - 118px);
+  overflow:auto;
+}
+.dataShell .chartWrap{
+  min-height:clamp(260px,42vh,420px) !important;
+}
+.dataShell #chart{
+  min-height:clamp(238px,38vh,390px) !important;
+}
+.dataActionBtns{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  justify-content:flex-end;
+}
+body:has(#sWitness.active) .foot,
+body:has(#sData.active) .foot{opacity:0;}
+@media (max-width:920px){
+  .witnessGrid.storyOnly,.dataShell{width:100% !important;}
+  .storyOnly .storyPanel{max-height:none !important;overflow:visible !important;}
+  .storyOnly .storyPanel h2{font-size:clamp(42px,12vw,68px) !important;max-width:none !important;}
+  .storyOnly #witnessLines .wLine{grid-template-columns:minmax(7.8ch,7.8ch) minmax(0,1fr) !important;column-gap:14px !important;}
+  .storyOnly #witnessLines .wLine b{font-size:clamp(28px,8vw,42px) !important;}
+  .dataShell .dataPanel{max-height:none;overflow:visible;}
+}
+@media (max-width:560px){
+  .storyOnly #witnessLines .wLine{grid-template-columns:minmax(7.4ch,7.4ch) minmax(0,1fr) !important;}
+  .storyOnly #witnessLines .wLine b{font-size:clamp(24px,8.2vw,34px) !important;}
+  .dataActionBtns{width:100%;}
+  .dataActionBtns .pill{width:100%;}
+}
+</style>
+
+
+<style id="one-sky-act1-witness-fit-v6">
+/* Surgical v6: make the witness story card fit without an internal scrollbar.
+   Only typography/spacing for the witness story step is changed. */
+body:has(#sWitness.active) .stage,
+body:has(#sWitness.active) .scene{
+  overflow:hidden !important;
+}
+body:has(#sWitness.active) .scene{
+  align-items:center !important;
+}
+.storyOnly .storyPanel{
+  height:min(760px,calc(100svh - 116px)) !important;
+  max-height:calc(100svh - 116px) !important;
+  overflow:hidden !important;
+  padding:clamp(18px,2.35vw,34px) !important;
+  display:grid !important;
+  grid-template-rows:auto minmax(0,1fr) auto auto !important;
+  gap:clamp(8px,1.05vh,14px) !important;
+  justify-content:normal !important;
+}
+.storyOnly .storyPanel h2{
+  font-size:clamp(34px,4.75vw,66px) !important;
+  line-height:.985 !important;
+  letter-spacing:-.035em !important;
+  word-spacing:.035em !important;
+  max-width:13.4ch !important;
+  margin:0 0 clamp(5px,.75vh,10px) !important;
+}
+.storyOnly .storyPanel .placeLine{
+  font-size:clamp(8px,.78vw,10.5px) !important;
+  line-height:1.35 !important;
+  margin-bottom:clamp(5px,.75vh,10px) !important;
+}
+.storyOnly .storyPanel .sectionText{
+  font-size:clamp(13px,1.02vw,16px) !important;
+  line-height:1.42 !important;
+  max-width:68ch !important;
+}
+.storyOnly #witnessLines{
+  gap:clamp(5px,.85vh,9px) !important;
+  margin-top:clamp(7px,.95vh,13px) !important;
+  max-width:760px !important;
+}
+.storyOnly #witnessLines .wLine{
+  grid-template-columns:minmax(7.9ch,7.9ch) minmax(0,1fr) !important;
+  column-gap:18px !important;
+  align-items:start !important;
+}
+.storyOnly #witnessLines .wLine b{
+  width:auto !important;
+  min-width:0 !important;
+  max-width:none !important;
+  font-size:clamp(27px,3.25vw,44px) !important;
+  line-height:.92 !important;
+  text-align:right !important;
+}
+.storyOnly #witnessLines .wLine span{
+  font-size:clamp(13px,1.02vw,16px) !important;
+  line-height:1.34 !important;
+  padding-top:.12em !important;
+  max-width:62ch !important;
+}
+.storyOnly .postcardMini{
+  margin-top:clamp(8px,1.15vh,14px) !important;
+  padding:clamp(10px,1.3vw,15px) !important;
+}
+.storyOnly .postcardMini strong{
+  font-size:clamp(18px,1.7vw,23px) !important;
+  line-height:1.12 !important;
+}
+.storyOnly .postcardMini p{
+  margin-top:4px !important;
+  font-size:clamp(12px,.92vw,14px) !important;
+  line-height:1.35 !important;
+}
+.storyOnly .witnessActions{
+  margin-top:clamp(7px,1.05vh,13px) !important;
+  gap:8px !important;
+}
+.storyOnly .witnessActions .pill{
+  padding:clamp(10px,1.1vw,13px) clamp(16px,1.9vw,22px) !important;
+  font-size:clamp(12px,.98vw,14px) !important;
+}
+@media (min-width:921px) and (max-height:790px){
+  .storyOnly .storyPanel{
+    height:calc(100svh - 96px) !important;
+    max-height:calc(100svh - 96px) !important;
+    padding:clamp(14px,2vw,26px) !important;
+    gap:7px !important;
+  }
+  .storyOnly .storyPanel h2{
+    font-size:clamp(31px,4.15vw,56px) !important;
+    line-height:.97 !important;
+    max-width:14ch !important;
+  }
+  .storyOnly .storyPanel .sectionText{
+    font-size:clamp(12px,.92vw,14.5px) !important;
+    line-height:1.36 !important;
+  }
+  .storyOnly #witnessLines{
+    gap:4px !important;
+    margin-top:6px !important;
+  }
+  .storyOnly #witnessLines .wLine{
+    grid-template-columns:minmax(7.35ch,7.35ch) minmax(0,1fr) !important;
+    column-gap:15px !important;
+  }
+  .storyOnly #witnessLines .wLine b{
+    font-size:clamp(24px,2.9vw,38px) !important;
+  }
+  .storyOnly #witnessLines .wLine span{
+    font-size:clamp(12px,.9vw,14px) !important;
+    line-height:1.28 !important;
+  }
+  .storyOnly .postcardMini{
+    margin-top:6px !important;
+    padding:10px 14px !important;
+  }
+  .storyOnly .postcardMini strong{font-size:18px !important;}
+  .storyOnly .postcardMini p{font-size:12px !important;line-height:1.25 !important;}
+  .storyOnly .witnessActions{margin-top:6px !important;}
+  .storyOnly .witnessActions .pill{padding:10px 16px !important;font-size:12.5px !important;}
+}
+@media (max-width:920px){
+  body:has(#sWitness.active) .stage,
+  body:has(#sWitness.active) .scene{overflow-y:auto !important;}
+  .storyOnly .storyPanel{height:auto !important;max-height:none !important;overflow:visible !important;}
+}
+</style>
+
+
+<style id="one-sky-act1-witness-buttons-v7">
+/* Surgical v7: keep the witness story step inside the viewport and make bottom CTAs visible.
+   CSS-only. Data logic, Open-Meteo, postcard/guardrail/Act II handoff and all JS remain unchanged. */
+body:has(#sWitness.active) .scene{
+  padding-top:clamp(68px,8vh,92px) !important;
+  padding-bottom:clamp(14px,2vh,24px) !important;
+  align-items:center !important;
+}
+.witnessGrid.storyOnly{
+  width:min(1280px,calc(100vw - 56px)) !important;
+}
+.storyOnly .storyPanel{
+  height:auto !important;
+  min-height:0 !important;
+  max-height:none !important;
+  overflow:visible !important;
+  padding:clamp(14px,1.85vw,28px) !important;
+  display:grid !important;
+  grid-template-rows:auto auto !important;
+  gap:clamp(8px,1vh,13px) !important;
+  justify-content:normal !important;
+}
+.storyOnly .storyPanel>div:first-child,
+.storyOnly .storyPanel>div:last-child{min-height:0 !important;}
+.storyOnly .storyPanel h2{
+  max-width:18ch !important;
+  font-size:clamp(36px,4.18vw,60px) !important;
+  line-height:.96 !important;
+  letter-spacing:-.032em !important;
+  margin:0 0 clamp(5px,.65vh,9px) !important;
+}
+.storyOnly .storyPanel .placeLine{
+  font-size:clamp(8px,.72vw,10px) !important;
+  line-height:1.25 !important;
+  margin-bottom:clamp(4px,.62vh,8px) !important;
+}
+.storyOnly .storyPanel .sectionText{
+  font-size:clamp(12.5px,.95vw,14.5px) !important;
+  line-height:1.34 !important;
+  max-width:70ch !important;
+}
+.storyOnly #witnessLines{
+  gap:clamp(3px,.55vh,6px) !important;
+  margin-top:clamp(5px,.68vh,9px) !important;
+  max-width:900px !important;
+}
+.storyOnly #witnessLines .wLine{
+  grid-template-columns:minmax(7.7ch,7.7ch) minmax(0,1fr) !important;
+  column-gap:15px !important;
+  align-items:start !important;
+}
+.storyOnly #witnessLines .wLine b{
+  font-size:clamp(24px,2.55vw,38px) !important;
+  line-height:.88 !important;
+  text-align:right !important;
+}
+.storyOnly #witnessLines .wLine span{
+  font-size:clamp(12.5px,.95vw,14.5px) !important;
+  line-height:1.25 !important;
+  padding-top:.06em !important;
+  max-width:68ch !important;
+}
+.storyOnly .postcardMini{
+  margin-top:clamp(5px,.75vh,9px) !important;
+  padding:clamp(8px,1vw,12px) clamp(12px,1.45vw,18px) !important;
+}
+.storyOnly .postcardMini strong{
+  font-size:clamp(17px,1.45vw,21px) !important;
+  line-height:1.08 !important;
+}
+.storyOnly .postcardMini p{
+  margin-top:3px !important;
+  font-size:clamp(11.5px,.86vw,13px) !important;
+  line-height:1.25 !important;
+}
+.storyOnly .witnessActions{
+  margin-top:clamp(6px,.82vh,10px) !important;
+  gap:8px !important;
+  align-items:center !important;
+}
+.storyOnly .witnessActions .pill{
+  padding:clamp(9px,.95vw,11px) clamp(15px,1.65vw,20px) !important;
+  font-size:clamp(12px,.9vw,13.5px) !important;
+  min-height:40px !important;
+}
+@media (min-width:921px) and (max-height:790px){
+  body:has(#sWitness.active) .scene{
+    padding-top:70px !important;
+    padding-bottom:12px !important;
+  }
+  .storyOnly .storyPanel{
+    padding:clamp(12px,1.55vw,22px) !important;
+    gap:6px !important;
+  }
+  .storyOnly .storyPanel h2{
+    max-width:19ch !important;
+    font-size:clamp(31px,3.75vw,52px) !important;
+    line-height:.95 !important;
+  }
+  .storyOnly .storyPanel .sectionText{font-size:clamp(12px,.86vw,13.5px) !important;line-height:1.28 !important;}
+  .storyOnly #witnessLines{gap:2px !important;margin-top:4px !important;}
+  .storyOnly #witnessLines .wLine b{font-size:clamp(22px,2.35vw,34px) !important;}
+  .storyOnly #witnessLines .wLine span{font-size:clamp(11.8px,.84vw,13px) !important;line-height:1.2 !important;}
+  .storyOnly .postcardMini{margin-top:4px !important;padding:8px 12px !important;}
+  .storyOnly .postcardMini strong{font-size:17px !important;}
+  .storyOnly .postcardMini p{font-size:11.5px !important;line-height:1.18 !important;}
+  .storyOnly .witnessActions{margin-top:5px !important;}
+  .storyOnly .witnessActions .pill{min-height:38px !important;padding:8px 14px !important;font-size:12px !important;}
+}
+@media (max-width:920px){
+  body:has(#sWitness.active) .scene{padding-top:82px !important;padding-bottom:18px !important;}
+}
+</style>
+
+
+<style id="one-sky-act1-witness-premium-v8">
+/* Surgical v8: center the witness card, reduce over-wide canvas, premium witness subtitle, and keep all CTAs visible.
+   CSS-only for layout/visuals. No data, Open-Meteo, localStorage, redirect, or button logic changes. */
+.brand span{
+  color:rgba(247,241,229,.58) !important;
+  letter-spacing:.18em !important;
+}
+body:has(#sWitness.active) .scene{
+  padding-top:clamp(78px,8.5vh,104px) !important;
+  padding-bottom:clamp(18px,2.4vh,30px) !important;
+  align-items:center !important;
+}
+.witnessGrid.storyOnly{
+  width:min(1120px,calc(100vw - 72px)) !important;
+  margin-inline:auto !important;
+  display:grid !important;
+  grid-template-columns:1fr !important;
+}
+.storyOnly .storyPanel{
+  position:relative !important;
+  width:100% !important;
+  max-width:1120px !important;
+  margin-inline:auto !important;
+  border-radius:34px !important;
+  padding:clamp(20px,2.55vw,34px) !important;
+  overflow:hidden !important;
+  min-height:0 !important;
+  max-height:none !important;
+  height:auto !important;
+  background:
+    radial-gradient(440px 260px at 84% 12%,rgba(135,233,255,.105),transparent 68%),
+    radial-gradient(520px 300px at 78% 88%,rgba(255,182,110,.075),transparent 70%),
+    linear-gradient(180deg,rgba(247,241,229,.104),rgba(247,241,229,.035)) !important;
+}
+.storyOnly .storyPanel:before{
+  content:"";
+  position:absolute;
+  right:clamp(22px,4vw,54px);
+  top:clamp(18px,3vh,42px);
+  width:clamp(110px,12vw,185px);
+  height:clamp(110px,12vw,185px);
+  border-radius:999px;
+  background:radial-gradient(circle at 36% 28%,rgba(255,248,230,.78),rgba(135,233,255,.22) 45%,transparent 72%);
+  filter:blur(.2px);
+  opacity:.34;
+  pointer-events:none;
+}
+.storyOnly .storyPanel>div{
+  position:relative !important;
+  z-index:1 !important;
+}
+.storyOnly .storyPanel h2{
+  max-width:15.8ch !important;
+  font-size:clamp(34px,4.6vw,64px) !important;
+  line-height:.965 !important;
+  letter-spacing:-.026em !important;
+  word-spacing:.035em !important;
+  margin-bottom:clamp(7px,.9vh,12px) !important;
+}
+.storyOnly .storyPanel .placeLine{
+  font-size:clamp(8.5px,.76vw,10.5px) !important;
+  letter-spacing:.17em !important;
+  margin-bottom:clamp(5px,.7vh,9px) !important;
+}
+.storyOnly .storyPanel .sectionText{
+  max-width:66ch !important;
+  font-size:clamp(12.5px,.98vw,15px) !important;
+  line-height:1.36 !important;
+}
+.storyOnly #witnessLines{
+  max-width:760px !important;
+  margin-top:clamp(8px,1vh,13px) !important;
+  gap:clamp(4px,.7vh,8px) !important;
+}
+.storyOnly #witnessLines .wLine{
+  grid-template-columns:minmax(7.35ch,7.35ch) minmax(0,1fr) !important;
+  column-gap:clamp(13px,1.25vw,18px) !important;
+}
+.storyOnly #witnessLines .wLine b{
+  font-size:clamp(24px,2.65vw,40px) !important;
+  line-height:.9 !important;
+  text-align:right !important;
+}
+.storyOnly #witnessLines .wLine span{
+  max-width:58ch !important;
+  font-size:clamp(12.2px,.94vw,14px) !important;
+  line-height:1.24 !important;
+}
+.storyOnly .postcardMini{
+  margin-top:clamp(8px,1.15vh,13px) !important;
+  padding:clamp(10px,1.15vw,14px) clamp(14px,1.6vw,20px) !important;
+  border-radius:20px !important;
+}
+.storyOnly .postcardMini strong{
+  font-size:clamp(17px,1.55vw,22px) !important;
+}
+.storyOnly .postcardMini p{
+  font-size:clamp(11.6px,.88vw,13px) !important;
+  line-height:1.24 !important;
+}
+.storyOnly .witnessActions{
+  margin-top:clamp(8px,1.1vh,13px) !important;
+  gap:8px !important;
+}
+.storyOnly .witnessActions .pill{
+  min-height:40px !important;
+  padding:clamp(9px,.95vw,11px) clamp(15px,1.55vw,20px) !important;
+  font-size:clamp(12px,.9vw,13.4px) !important;
+}
+@media (min-width:921px) and (max-height:790px){
+  body:has(#sWitness.active) .scene{padding-top:72px !important;padding-bottom:14px !important;}
+  .witnessGrid.storyOnly{width:min(1060px,calc(100vw - 64px)) !important;}
+  .storyOnly .storyPanel{padding:clamp(15px,2vw,24px) !important;border-radius:30px !important;}
+  .storyOnly .storyPanel:before{width:120px;height:120px;right:32px;top:26px;opacity:.25;}
+  .storyOnly .storyPanel h2{font-size:clamp(29px,3.85vw,54px) !important;max-width:16.6ch !important;line-height:.94 !important;}
+  .storyOnly .storyPanel .sectionText{font-size:clamp(11.7px,.86vw,13.4px) !important;line-height:1.26 !important;}
+  .storyOnly #witnessLines{gap:2px !important;margin-top:6px !important;max-width:700px !important;}
+  .storyOnly #witnessLines .wLine{grid-template-columns:minmax(7.05ch,7.05ch) minmax(0,1fr) !important;column-gap:13px !important;}
+  .storyOnly #witnessLines .wLine b{font-size:clamp(21px,2.25vw,34px) !important;}
+  .storyOnly #witnessLines .wLine span{font-size:clamp(11.5px,.82vw,12.8px) !important;line-height:1.18 !important;}
+  .storyOnly .postcardMini{margin-top:6px !important;padding:8px 12px !important;}
+  .storyOnly .postcardMini strong{font-size:16.5px !important;}
+  .storyOnly .postcardMini p{font-size:11.2px !important;}
+  .storyOnly .witnessActions{margin-top:6px !important;}
+  .storyOnly .witnessActions .pill{min-height:36px !important;padding:8px 13px !important;font-size:11.8px !important;}
+}
+@media (min-width:1500px) and (min-height:850px){
+  .witnessGrid.storyOnly{width:min(1180px,calc(100vw - 96px)) !important;}
+}
+@media (max-width:920px){
+  .witnessGrid.storyOnly{width:100% !important;}
+  .storyOnly .storyPanel{overflow:visible !important;}
+  .storyOnly .storyPanel:before{display:none;}
+}
+</style>
+
+
+
+<style id="one-sky-act1-witness-center-v9">
+/* Surgical v9: center only the witness story content inside the existing card.
+   CSS-only. No data, Open-Meteo, localStorage, Act II redirect, buttons, scenes, or JS changes. */
+body:has(#sWitness.active) .scene{
+  justify-content:center !important;
+  align-items:center !important;
+}
+.witnessGrid.storyOnly{
+  margin-left:auto !important;
+  margin-right:auto !important;
+  justify-items:center !important;
+}
+.storyOnly .storyPanel{
+  display:grid !important;
+  grid-template-rows:auto auto !important;
+  justify-items:center !important;
+  align-content:center !important;
+}
+.storyOnly .storyPanel > div{
+  width:min(860px,100%) !important;
+  margin-left:auto !important;
+  margin-right:auto !important;
+}
+.storyOnly .storyPanel h2,
+.storyOnly .storyPanel .placeLine,
+.storyOnly .storyPanel .sectionText,
+.storyOnly #witnessLines,
+.storyOnly .postcardMini,
+.storyOnly .witnessActions{
+  margin-left:auto !important;
+  margin-right:auto !important;
+}
+.storyOnly .storyPanel h2{
+  max-width:17.2ch !important;
+}
+.storyOnly .storyPanel .sectionText{
+  max-width:64ch !important;
+}
+.storyOnly #witnessLines{
+  width:min(760px,100%) !important;
+}
+.storyOnly .postcardMini{
+  width:100% !important;
+}
+.storyOnly .witnessActions{
+  width:100% !important;
+  justify-content:flex-start !important;
+}
+@media (min-width:921px) and (max-height:790px){
+  .storyOnly .storyPanel > div{width:min(820px,100%) !important;}
+  .storyOnly #witnessLines{width:min(720px,100%) !important;}
+}
+@media (min-width:1500px) and (min-height:850px){
+  .storyOnly .storyPanel > div{width:min(900px,100%) !important;}
+}
+@media (max-width:920px){
+  .storyOnly .storyPanel > div,
+  .storyOnly #witnessLines{width:100% !important;}
+}
+</style>
+
+
+
+<style id="one-sky-act1-witness-award-v10">
+/* Surgical v10: redesign ONLY the Act I witness story screen.
+   CSS-only. No Open-Meteo, climate calculations, localStorage, Act II redirect,
+   buttons/events, postcard logic, threshold logic, data graph, or other scenes changed. */
+body:has(#sWitness.active) .stage{
+  overflow:hidden !important;
+}
+body:has(#sWitness.active) .scene{
+  padding:clamp(76px,8.2vh,104px) clamp(28px,4.2vw,72px) clamp(18px,2.8vh,34px) !important;
+  display:grid !important;
+  place-items:center !important;
+  align-items:center !important;
+  justify-content:center !important;
+  overflow:hidden !important;
+}
+.witnessGrid.storyOnly{
+  width:min(1240px,calc(100vw - 96px)) !important;
+  max-width:1240px !important;
+  margin-inline:auto !important;
+  display:grid !important;
+  grid-template-columns:1fr !important;
+  justify-items:stretch !important;
+  align-items:center !important;
+}
+.storyOnly .storyPanel{
+  width:100% !important;
+  height:min(720px,calc(100svh - 126px)) !important;
+  max-height:calc(100svh - 126px) !important;
+  min-height:0 !important;
+  margin:0 auto !important;
+  padding:clamp(24px,2.9vw,42px) !important;
+  border-radius:clamp(30px,3vw,42px) !important;
+  overflow:hidden !important;
+  display:grid !important;
+  grid-template-columns:minmax(0,1.2fr) minmax(300px,.58fr) !important;
+  grid-template-rows:1fr !important;
+  gap:clamp(24px,4vw,58px) !important;
+  align-items:stretch !important;
+  justify-items:stretch !important;
+  align-content:stretch !important;
+  position:relative !important;
+  background:
+    radial-gradient(520px 380px at 86% 16%,rgba(216,235,255,.22),rgba(135,233,255,.075) 42%,transparent 72%),
+    radial-gradient(680px 420px at 18% 88%,rgba(255,182,110,.10),transparent 70%),
+    linear-gradient(135deg,rgba(247,241,229,.115),rgba(247,241,229,.045) 48%,rgba(135,233,255,.055)) !important;
+  box-shadow:
+    0 42px 150px rgba(0,0,0,.36),
+    inset 0 1px 0 rgba(255,255,255,.13),
+    inset 0 0 0 1px rgba(247,241,229,.04) !important;
+}
+.storyOnly .storyPanel:before{
+  content:"" !important;
+  position:absolute !important;
+  right:clamp(34px,5vw,84px) !important;
+  top:clamp(30px,6vh,72px) !important;
+  width:clamp(150px,15vw,230px) !important;
+  height:clamp(150px,15vw,230px) !important;
+  border-radius:999px !important;
+  background:radial-gradient(circle at 34% 28%,rgba(255,248,230,.86),rgba(135,233,255,.24) 42%,rgba(10,18,42,.26) 72%,transparent 74%) !important;
+  filter:blur(.2px) !important;
+  opacity:.34 !important;
+  pointer-events:none !important;
+}
+.storyOnly .storyPanel:after{
+  content:"" !important;
+  position:absolute !important;
+  left:clamp(30px,4vw,64px) !important;
+  right:clamp(30px,4vw,64px) !important;
+  bottom:clamp(26px,3vh,46px) !important;
+  height:1px !important;
+  background:linear-gradient(90deg,transparent,rgba(135,233,255,.34),rgba(255,232,200,.30),transparent) !important;
+  opacity:.58 !important;
+  pointer-events:none !important;
+}
+.storyOnly .storyPanel > div{
+  width:auto !important;
+  max-width:none !important;
+  margin:0 !important;
+  position:relative !important;
+  z-index:1 !important;
+  min-width:0 !important;
+}
+.storyOnly .storyPanel > div:first-child{
+  display:grid !important;
+  grid-template-rows:auto auto auto auto !important;
+  align-content:center !important;
+  justify-items:start !important;
+  max-width:760px !important;
+}
+.storyOnly .storyPanel > div:last-child{
+  align-self:stretch !important;
+  display:flex !important;
+  flex-direction:column !important;
+  justify-content:flex-end !important;
+  gap:clamp(12px,1.6vh,18px) !important;
+  padding:clamp(16px,2vw,26px) !important;
+  border:1px solid rgba(247,241,229,.13) !important;
+  border-radius:clamp(24px,2.5vw,32px) !important;
+  background:linear-gradient(180deg,rgba(3,6,17,.10),rgba(3,6,17,.26)) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.055) !important;
+}
+.storyOnly .placeLine{
+  font-size:clamp(9px,.78vw,11px) !important;
+  letter-spacing:.18em !important;
+  line-height:1.28 !important;
+  margin:0 0 clamp(10px,1.1vh,14px) !important;
+  max-width:100% !important;
+}
+.storyOnly .storyPanel h2{
+  max-width:13.6ch !important;
+  margin:0 0 clamp(12px,1.4vh,18px) !important;
+  font-size:clamp(48px,5.35vw,72px) !important;
+  line-height:.94 !important;
+  letter-spacing:-.018em !important;
+  word-spacing:.045em !important;
+  text-align:left !important;
+  text-wrap:balance !important;
+}
+.storyOnly .storyPanel .sectionText{
+  max-width:58ch !important;
+  margin:0 !important;
+  font-size:clamp(14px,1.02vw,16px) !important;
+  line-height:1.44 !important;
+  text-align:left !important;
+}
+.storyOnly #witnessLines{
+  width:min(700px,100%) !important;
+  max-width:700px !important;
+  margin:clamp(14px,1.8vh,22px) 0 0 !important;
+  display:grid !important;
+  gap:clamp(6px,.85vh,10px) !important;
+}
+.storyOnly #witnessLines .wLine{
+  display:grid !important;
+  grid-template-columns:minmax(7.2ch,7.2ch) minmax(0,1fr) !important;
+  column-gap:clamp(16px,1.6vw,24px) !important;
+  align-items:baseline !important;
+}
+.storyOnly #witnessLines .wLine b{
+  font-size:clamp(32px,3.25vw,48px) !important;
+  line-height:.92 !important;
+  text-align:right !important;
+  color:var(--paper2) !important;
+  font-variant-numeric:tabular-nums !important;
+  letter-spacing:-.018em !important;
+}
+.storyOnly #witnessLines .wLine span{
+  max-width:54ch !important;
+  padding:0 !important;
+  font-size:clamp(13px,.98vw,15px) !important;
+  line-height:1.32 !important;
+  text-align:left !important;
+}
+.storyOnly .postcardMini{
+  width:100% !important;
+  margin:0 !important;
+  padding:clamp(18px,2.2vw,28px) !important;
+  border-radius:26px !important;
+  border-color:rgba(255,232,200,.22) !important;
+  background:
+    radial-gradient(280px 140px at 18% 0%,rgba(255,232,200,.12),transparent 70%),
+    linear-gradient(180deg,rgba(255,217,158,.09),rgba(135,233,255,.045)) !important;
+}
+.storyOnly .postcardMini strong{
+  display:block !important;
+  font-size:clamp(24px,2.1vw,32px) !important;
+  line-height:1.04 !important;
+  letter-spacing:-.025em !important;
+}
+.storyOnly .postcardMini p{
+  margin-top:8px !important;
+  font-size:clamp(13px,1vw,15px) !important;
+  line-height:1.38 !important;
+  max-width:34ch !important;
+}
+.storyOnly .witnessActions{
+  width:100% !important;
+  margin:0 !important;
+  display:grid !important;
+  grid-template-columns:1fr !important;
+  gap:10px !important;
+  justify-content:stretch !important;
+  align-items:stretch !important;
+}
+.storyOnly .witnessActions .pill{
+  width:100% !important;
+  min-height:46px !important;
+  padding:12px 18px !important;
+  font-size:clamp(13px,.95vw,14px) !important;
+  border-radius:999px !important;
+}
+@media (min-width:921px) and (max-height:790px){
+  body:has(#sWitness.active) .scene{padding-top:72px !important;padding-bottom:16px !important;}
+  .witnessGrid.storyOnly{width:min(1180px,calc(100vw - 78px)) !important;}
+  .storyOnly .storyPanel{
+    height:calc(100svh - 96px) !important;
+    max-height:calc(100svh - 96px) !important;
+    padding:clamp(18px,2.25vw,30px) !important;
+    gap:clamp(20px,3vw,44px) !important;
+  }
+  .storyOnly .storyPanel h2{font-size:clamp(39px,4.6vw,62px) !important;max-width:14.2ch !important;line-height:.93 !important;}
+  .storyOnly .storyPanel .sectionText{font-size:clamp(12.5px,.9vw,14px) !important;line-height:1.32 !important;}
+  .storyOnly #witnessLines{gap:4px !important;margin-top:10px !important;max-width:650px !important;}
+  .storyOnly #witnessLines .wLine{grid-template-columns:minmax(6.9ch,6.9ch) minmax(0,1fr) !important;column-gap:14px !important;}
+  .storyOnly #witnessLines .wLine b{font-size:clamp(25px,2.55vw,38px) !important;}
+  .storyOnly #witnessLines .wLine span{font-size:clamp(11.8px,.84vw,13px) !important;line-height:1.2 !important;}
+  .storyOnly .postcardMini{padding:14px 16px !important;border-radius:22px !important;}
+  .storyOnly .postcardMini strong{font-size:clamp(19px,1.6vw,24px) !important;}
+  .storyOnly .postcardMini p{font-size:12px !important;line-height:1.24 !important;}
+  .storyOnly .witnessActions{gap:8px !important;}
+  .storyOnly .witnessActions .pill{min-height:40px !important;padding:9px 14px !important;font-size:12px !important;}
+}
+@media (max-width:1100px){
+  .storyOnly .storyPanel{grid-template-columns:1fr !important;height:auto !important;max-height:none !important;overflow:visible !important;}
+  .storyOnly .storyPanel > div:first-child{max-width:none !important;}
+  .storyOnly .storyPanel > div:last-child{display:grid !important;grid-template-columns:1fr !important;}
+  .storyOnly .witnessActions{grid-template-columns:1fr !important;}
+}
+@media (max-width:920px){
+  body:has(#sWitness.active) .stage,
+  body:has(#sWitness.active) .scene{overflow-y:auto !important;}
+  .witnessGrid.storyOnly{width:100% !important;}
+  .storyOnly .storyPanel:before{display:none !important;}
+}
+</style>
+
+
+<style id="one-sky-act1-viewport-fit-v11">
+/* Additive only. No layout/redesign; no copy, data, Open-Meteo, postcard, threshold, lens, ACT2 changes.
+   Targets common laptop/desktop heights so primary CTAs are not clipped at 100% zoom. */
+@media (max-height:900px){
+  :root{--stage-pad-y:clamp(12px,2.6vh,30px);}
+  .stage,.scene{padding-top:calc(var(--stage-pad-y) + 44px) !important;padding-bottom:calc(var(--stage-pad-y) + env(safe-area-inset-bottom)) !important;}
+  .headline{font-size:clamp(40px,5.6vw,82px) !important;line-height:.95 !important;}
+  .formCopy h2,.sectionTitle{font-size:clamp(32px,4.2vw,58px) !important;}
+  .thresholdCard h2,.bridgeCard h2{font-size:clamp(32px,4.4vw,62px) !important;line-height:.98 !important;}
+  .thresholdLead{font-size:clamp(14px,1.3vw,17px) !important;margin-top:12px !important;}
+  .signalCard{min-height:0 !important;}
+  .thresholdCard,.bridgeCard{padding:clamp(20px,3vw,38px) !important;}
+  .guardrail{margin:18px auto 16px !important;}
+  .guardLine{height:84px !important;}
+  .riskChips span{padding:7px 10px !important;font-size:11.5px !important;}
+  .bridgeCard .quote{font-size:clamp(16px,1.8vw,22px) !important;margin-top:14px !important;}
+  .handoffCard{margin-top:18px !important;}
+  .loadingCard{padding:clamp(20px,3vw,38px) !important;}
+  .loaderOrb{width:88px !important;height:88px !important;margin-bottom:16px !important;}
+  .foot{display:none !important;}
+}
+@media (max-height:820px){
+  .stage,.scene{padding-top:calc(var(--stage-pad-y) + 40px) !important;}
+  .headline{font-size:clamp(36px,4.8vw,68px) !important;}
+  .lede{font-size:clamp(15px,1.5vw,18px) !important;margin-top:16px !important;}
+  .actions{margin-top:18px !important;}
+  .formCopy h2,.sectionTitle{font-size:clamp(28px,3.6vw,48px) !important;}
+  .thresholdCard h2,.bridgeCard h2{font-size:clamp(28px,3.8vw,52px) !important;}
+  .field{margin-bottom:16px !important;}
+  .field label{font-size:clamp(18px,2.2vw,24px) !important;margin-bottom:10px !important;}
+  .witnessForm{padding:clamp(18px,3vw,30px) !important;}
+  .witnessForm:before{margin-bottom:14px !important;}
+}
+/* Honor overflow:hidden where intended, but enable a clean scroll fallback when content
+   truly exceeds the viewport so CTAs are never trapped off-screen. */
+@media (max-height:820px),(max-width:1100px){
+  html,body{overflow:hidden auto !important;}
+  #app{overflow:hidden auto !important;}
+  .stage{height:auto !important;min-height:100svh !important;overflow:visible !important;align-items:start !important;}
+  .scene{position:relative !important;inset:auto !important;}
+  .scene:not(.active){display:none !important;}
+  .scene.active{transform:none !important;filter:none !important;}
+  body:has(#sWitness.active) .stage,
+  body:has(#sWitness.active) .scene,
+  body:has(#sData.active) .stage,
+  body:has(#sData.active) .scene{overflow:visible !important;}
+  .storyOnly .storyPanel{height:auto !important;max-height:none !important;min-height:0 !important;overflow:visible !important;}
+  .dataShell .dataPanel{max-height:none !important;overflow:visible !important;}
+}
+/* Short-height witness card: keep premium two-column look but trim sizes so CTAs stay visible. */
+@media (min-width:1101px) and (max-height:900px){
+  .storyOnly .storyPanel{height:auto !important;max-height:calc(100svh - 96px) !important;overflow:hidden !important;padding:clamp(18px,2.4vw,30px) !important;gap:clamp(20px,3vw,42px) !important;}
+  .storyOnly .storyPanel h2{font-size:clamp(34px,4vw,54px) !important;line-height:.96 !important;}
+  .storyOnly .storyPanel .sectionText{font-size:clamp(12.5px,.9vw,14px) !important;line-height:1.32 !important;}
+  .storyOnly #witnessLines{margin-top:10px !important;gap:5px !important;}
+  .storyOnly #witnessLines .wLine b{font-size:clamp(24px,2.5vw,36px) !important;}
+  .storyOnly #witnessLines .wLine span{font-size:clamp(12px,.86vw,13.5px) !important;line-height:1.26 !important;}
+  .storyOnly .postcardMini{padding:14px 16px !important;}
+  .storyOnly .postcardMini strong{font-size:clamp(18px,1.5vw,22px) !important;}
+  .storyOnly .postcardMini p{font-size:12px !important;line-height:1.28 !important;}
+  .storyOnly .witnessActions{gap:8px !important;}
+  .storyOnly .witnessActions .pill{min-height:38px !important;padding:9px 14px !important;font-size:12.5px !important;}
+}
+@media (max-height:900px){
+  .dataShell .chartWrap{min-height:clamp(180px,30vh,300px) !important;}
+  .dataShell #chart{min-height:clamp(168px,28vh,280px) !important;}
+  .metric{min-height:54px !important;padding:8px !important;}
+  .metric b{font-size:18px !important;}
+}
+@media (max-height:820px){
+  .postcard{min-height:0 !important;max-height:calc(100svh - 32px) !important;}
+  .postCopy{padding:clamp(18px,2.6vw,30px) !important;}
+  .postCopy h2{font-size:clamp(28px,3.4vw,44px) !important;}
+  .postVisual{min-height:180px !important;}
+}
+</style>
+
+<style id="one-sky-act1-viewport-fallback-v17">
+html, body, #app, .stage, .scene { overflow-anchor: none !important; }
+
+@media (max-height:820px), (max-width:1100px){
+  html, body{
+    height: 100% !important;
+    min-height: 100% !important;
+    overflow: hidden !important;
+  }
+  #app{
+    height: 100svh !important;
+    min-height: 100svh !important;
+    overflow: hidden !important;
+  }
+  .stage{
+    height: 100svh !important;
+    min-height: 100svh !important;
+    overflow: hidden !important;
+    align-items: center !important;
+    justify-items: center !important;
+  }
+  .scene{
+    position: absolute !important;
+    inset: 0 !important;
+    overflow: hidden auto !important;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+  .scene:not(.active){ display: none !important; }
+  .scene.active{
+    display: grid !important;
+    transform: none !important;
+    filter: none !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+  }
+  /* Re-assert v11's witness/data overflow neutralization at the panel level so the
+     active scene is the scroller, not a child card that traps content. */
+  body:has(#sWitness.active) .stage,
+  body:has(#sData.active)   .stage{
+    overflow: hidden !important;
+  }
+  .storyOnly .storyPanel{ overflow: visible !important; }
+  .dataShell  .dataPanel { overflow: visible !important; }
+}
+</style>
+
+<style id="one-sky-act1-hero-flow-v12">
+#sHero #whyBtn{display:none !important;}
+</style>
+<script id="one-sky-act1-hero-flow-v12-js">
+(function(){
+  'use strict';
+  function neutralize(){
+    var b = document.getElementById('whyBtn');
+    if(!b) return;
+    b.onclick = null;
+    b.setAttribute('aria-hidden','true');
+    b.setAttribute('tabindex','-1');
+    b.disabled = true;
+    if (b.parentNode) b.parentNode.removeChild(b);
+  }
+  if (document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', function(){ setTimeout(neutralize, 0); });
+  } else {
+    setTimeout(neutralize, 0);
+  }
+})();
+</script>
+</head>
+<body data-theme="night">
+<div id="app">
+  <video id="ambientVideo" muted loop playsinline hidden></video>
+  <div class="sky"></div><div class="stars"></div><div class="horizon"></div><div class="orb"></div><div class="grain"></div>
+  <header class="topbar" aria-label="One Sky navigation">
+    <div class="brand"><div class="brandMark" aria-hidden="true"></div><div><strong>One Sky</strong><span>Climate Witness</span></div></div>
+    <div class="navTools">
+      <div class="progress" id="progress" aria-label="Progress"></div>
+      <div class="themeToggle" aria-label="Atmosphere mode">
+        <button id="nightBtn" type="button" aria-label="Night atmosphere">☾</button>
+        <button id="dayBtn" type="button" aria-label="Day atmosphere">☀</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="stage">
+    <section class="scene active" id="sHero" data-step="0" aria-label="Opening">
+      <div class="heroGrid">
+        <div>
+          <div class="kicker">A personal climate witness</div>
+          <h1 class="headline">Your first address was not a house. <em>It was a sky.</em></h1>
+          <p class="lede">Enter where and when your sky began. One Sky turns climate data into a short witness you can carry into the world you design.</p>
+          <div class="micro">Real climate records · no account · one shared atmosphere</div>
+          <div class="actions"><button class="pill primary" id="startBtn">Find my sky <span class="arr">→</span></button><button class="pill subtle" id="whyBtn">Why this matters</button></div>
+        </div>
+        <aside class="signalCard" aria-label="Atmospheric signal">
+          <div class="signalInner">
+            <div class="signalTop"><span><i class="liveDot"></i>Live witness</span><span>1940 → 2025</span></div>
+            <div class="orbital"><div class="planet"></div></div>
+            <div class="miniStats"><div class="miniStat"><b>1</b><span>sky shared</span></div><div class="miniStat"><b>5</b><span>climate lenses</span></div></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="scene" id="sInput" data-step="1" aria-label="Enter your sky">
+      <div class="formShell">
+        <div class="formCopy"><div class="kicker">Begin with a place</div><h2>Where did your sky begin?</h2><p>We will read the years after it: heat, rain, dry days, wind, and sunlight. Not as a dashboard, but as a witness.</p></div>
+        <form class="witnessForm" id="witnessForm" autocomplete="off">
+          <div class="field">
+            <label for="city">Which place should we listen to?</label>
+            <input class="inp" id="city" name="city" placeholder="Try Mumbai, Patna, Lagos, São Paulo…" aria-describedby="cityHint" />
+            <ul class="suggestions" id="sugg" aria-label="City suggestions"></ul>
+            <div class="hint" id="cityHint">Pick a city from the list, or use your current location.</div>
+          </div>
+          <div class="field">
+            <label for="year">What year did you arrive under it?</label>
+            <input class="inp" id="year" name="year" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="1998" aria-describedby="yearHint" />
+            <div class="hint" id="yearHint">Records are mapped from 1940 to the latest complete year.</div>
+          </div>
+          <div class="formRow"><button class="pill primary" id="witnessBtn" type="submit">Show my witness <span class="arr">→</span></button><button class="pill subtle" id="useLoc" type="button">Use my location</button></div>
+          <p class="sourceLine">Weather and climate data by <a href="https://open-meteo.com" target="_blank" rel="noopener">Open‑Meteo.com</a>. Your witness is saved only in this browser to continue into Act II.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="scene" id="sLoading" data-step="2" aria-label="Loading witness">
+      <div class="loadingCard"><div class="loaderOrb"></div><div class="kicker">Reading the years</div><h2 class="sectionTitle" id="loadTitle">Finding your first sky…</h2><p class="sectionText" id="loadText" style="margin-inline:auto">Weather is what happened outside. Climate is what kept happening after.</p></div>
+    </section>
+
+    <section class="scene" id="sWitness" data-step="3" aria-label="Your climate witness">
+      <div class="witnessGrid storyOnly">
+        <article class="storyPanel">
+          <div>
+            <div class="placeLine" id="placeLine">Your sky</div>
+            <h2 id="storyTitle">The sky you were born under has moved.</h2>
+            <p class="sectionText" id="storyLead">Your city did not change in headlines. It changed in days.</p>
+            <div class="witnessLines" id="witnessLines"></div>
+          </div>
+          <div>
+            <div class="postcardMini"><strong id="postcardMiniTitle">Your 2050 postcard is ready.</strong><p id="postcardMiniText">A future-facing witness, personalized to this place, without pretending certainty.</p></div>
+            <div class="actions witnessActions"><button class="pill primary" id="openPostcard">Show my 2050 postcard</button><button class="pill subtle" id="goData">Climate lenses</button><button class="pill subtle" id="goThreshold">Why 1.5°C?</button></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="scene" id="sData" data-step="4" aria-label="Climate lenses and graph">
+      <div class="dataShell">
+        <aside class="dataPanel">
+          <div><div class="kicker" style="margin-bottom:10px">Climate lenses</div><div class="lensTabs" id="lensTabs" role="tablist" aria-label="Climate lens selector"></div></div>
+          <div class="lensHeadline"><div><h3 id="lensTitle">Heat</h3><p id="lensCopy">More days your body has to survive.</p></div><div class="deltaBadge"><b id="lensDelta">—</b><span>life shift</span></div></div>
+          <div class="chartWrap"><canvas id="chart" aria-label="Climate signal trend"></canvas><div class="chartCap"><span id="capL"></span><span id="capR"></span></div></div>
+          <div><div class="metricGrid" id="metricGrid"></div><div class="dataActions"><span class="tiny">Latest mapped year: <b id="latestLabel">2025</b>. Projections are estimates, not prophecies.</span><span class="dataActionBtns"><button class="pill subtle" id="backToWitnessGraph">Back to witness</button><button class="pill subtle" id="goBridgeTop">Design my patch</button></span></div></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="scene" id="sThreshold" data-step="5" aria-label="Why 1.5 degrees matters">
+      <div class="thresholdShell"><article class="thresholdCard">
+        <div class="kicker">The guardrail</div><h2>1.5°C is not a magic cliff. <em>It is a warning line.</em></h2>
+        <p class="thresholdLead">It marks a world where risks start multiplying faster: heat, water stress, coastal danger, crops, and ecosystems. Crossing it does not mean giving up. It means every tenth of a degree matters more.</p>
+        <div class="guardrail"><div class="side"><small>Below the line</small><b>More room to adapt</b></div><div class="guardLine" aria-hidden="true"></div><div class="side"><small>Beyond the line</small><b>Risks stack faster</b></div></div>
+        <div class="riskChips"><span>More heat</span><span>Less water security</span><span>Higher coastal risk</span><span>More ecosystem loss</span></div>
+        <div class="actions" style="justify-content:center"><button class="pill primary" id="toBridgeFromThreshold">Continue to my patch <span class="arr">→</span></button><button class="pill subtle" id="backToWitness">Back to my witness</button></div>
+      </article></div>
+    </section>
+
+    <section class="scene" id="sBridge" data-step="6" aria-label="Continue to Act II">
+      <div class="bridgeShell"><article class="bridgeCard">
+        <div class="kicker">Act II · Your World</div><h2>You have witnessed your sky. <em>Now design your patch.</em></h2>
+        <p class="quote">You do not share a country with strangers. You share a sky.</p>
+        <div class="handoffCard"><div><small>Place</small><b id="handoffPlace">—</b></div><div><small>Birth year</small><b id="handoffYear">—</b></div><div><small>Next</small><b>50+ pieces · one atmosphere</b></div></div>
+        <div class="actions" style="justify-content:center"><button class="pill primary" id="toActII">Design my patch <span class="arr">→</span></button><button class="pill subtle" id="backToWitness2">Review witness</button></div>
+        <p class="sourceLine" style="max-width:620px;margin:20px auto 0">Your city, coordinates, and birth year will be passed to Act II so your world begins with this witness.</p>
+      </article></div>
+    </section>
+  </main>
+
+  <div class="modal" id="postcardModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Your 2050 postcard">
+    <article class="postcard">
+      <button class="close" id="closePostcard" aria-label="Close postcard">×</button>
+      <div class="postVisual general" id="postVisual"><i aria-hidden="true"></i></div>
+      <div class="postCopy"><div><div class="stamp" id="postStamp">Postcard from 2050</div><h2 id="postTitle">A harder version of home.</h2><p id="postBody">Your place is not becoming another planet. It is becoming a harder version of itself. That is why every patch matters.</p></div><div><div class="postMini" id="postNote">Not a prophecy. A reason to design.</div><div class="actions"><button class="pill primary" id="postToBridge">Design my patch</button></div></div></div>
+    </article>
+  </div>
+
+  <div class="tip" id="tip"></div>
+  <div class="foot"><span>Open‑Meteo data · IPCC guardrail · One Sky</span><a href="https://open-meteo.com" target="_blank" rel="noopener">Data source</a></div>
+</div>
+<script>
+'use strict';
+const ACT2_URL='./your-world/';
+const LATEST=2025;
+const MEDIA={
+  heroVideo:'',
+  heroPoster:'',
+  coastal:'',
+  heat:'',
+  dry:'',
+  rain:'',
+  general:''
+};
+const $=(q,root=document)=>root.querySelector(q);
+const $$=(q,root=document)=>Array.from(root.querySelectorAll(q));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let activeStep=0,chosen=null,geocodeTimer=null,lastWitness=null,loaderTimer=null,activeSignalKey='heat';
+const scenes=['sHero','sInput','sLoading','sWitness','sData','sThreshold','sBridge'];
+const signalCopy={
+  heat:'More days your body has to survive.',
+  rain:'The same rain, arriving in a different rhythm.',
+  dry:'More days the ground waits for rain.',
+  wind:'The air has a sharper edge.',
+  solar:'More energy arrives from the sky.'
+};
+function init(){
+  buildProgress();
+  restoreTheme();
+  wire();
+  setupMedia();
+  setStep(0,false);
+}
+function setupMedia(){
+  const v=$('#ambientVideo');
+  if(MEDIA.heroVideo){v.src=MEDIA.heroVideo;if(MEDIA.heroPoster)v.poster=MEDIA.heroPoster;v.hidden=false;v.play().catch(()=>{});} else if(MEDIA.heroPoster){document.documentElement.style.setProperty('--hero-poster',`url(${MEDIA.heroPoster})`);}
+}
+function buildProgress(){const p=$('#progress');p.innerHTML=scenes.map((_,i)=>`<span class="dot ${i===0?'on':''}" aria-hidden="true"></span>`).join('');}
+function setStep(i,animate=true){
+  activeStep=Math.max(0,Math.min(scenes.length-1,i));
+  scenes.forEach((id,idx)=>{$('#'+id).classList.toggle('active',idx===activeStep);$('#'+id).classList.toggle('exit',idx<activeStep);});
+  $$('.dot').forEach((d,idx)=>d.classList.toggle('on',idx<=activeStep));
+  if(activeStep===4&&lastWitness&&window.__activeSignal) setTimeout(()=>drawChart(window.__activeSignal.series,window.__activeSignal,animate),80);
+}
+function restoreTheme(){
+  const saved=localStorage.getItem('oneSkyTheme')||'night';setTheme(saved==='day'?'day':'night');
+}
+function setTheme(mode){document.body.dataset.theme=mode;localStorage.setItem('oneSkyTheme',mode);}
+function wire(){
+  $('#nightBtn').onclick=()=>setTheme('night');$('#dayBtn').onclick=()=>setTheme('day');
+  $('#startBtn').onclick=()=>setStep(1);$('#whyBtn').onclick=()=>setStep(5);
+  $('#witnessForm').addEventListener('submit',e=>{e.preventDefault();runWitness();});
+  $('#useLoc').onclick=useLocation;
+  $('#city').addEventListener('input',onCityInput);
+  $('#goData').onclick=()=>setStep(4);$('#goThreshold').onclick=()=>setStep(5);$('#backToWitness').onclick=()=>setStep(3);$('#toBridgeFromThreshold').onclick=()=>setStep(6);$('#goBridgeTop').onclick=()=>setStep(6);$('#backToWitnessGraph').onclick=()=>setStep(3);$('#backToWitness2').onclick=()=>setStep(3);
+  $('#openPostcard').onclick=openPostcard;$('#closePostcard').onclick=closePostcard;$('#postcardModal').addEventListener('click',e=>{if(e.target.id==='postcardModal')closePostcard();});
+  addEventListener('keydown',e=>{if(e.key==='Escape')closePostcard();});
+  $('#postToBridge').onclick=()=>{closePostcard();setStep(6);};$('#toActII').onclick=goActII;
+}
+function onCityInput(){
+  chosen=null;clearTimeout(geocodeTimer);const q=$('#city').value.trim();
+  if(q.length<2){$('#sugg').innerHTML='';return;}
+  $('#cityHint').textContent='Searching places…';
+  geocodeTimer=setTimeout(()=>geocode(q),260);
+}
+async function geocode(q,count=5){
+  try{
+    const r=await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=${count}&language=en&format=json`);
+    const d=await r.json();const res=d.results||[];
+    if(count===1)return res[0]||null;
+    $('#sugg').innerHTML=res.map((p,i)=>`<li data-i="${i}">${[p.name,p.admin1,p.country].filter(Boolean).join(', ')}</li>`).join('');
+    $$('#sugg li').forEach(li=>li.onclick=()=>{const p=res[+li.dataset.i];chosen=placeFromGeo(p);$('#city').value=chosen.label;$('#sugg').innerHTML='';$('#cityHint').textContent='Place selected.';});
+    $('#cityHint').textContent=res.length?'Pick the closest match.':'No place found yet — try another spelling.';
+  }catch(e){$('#cityHint').textContent='Could not search places. Check connection.';}
+}
+function placeFromGeo(p){return{lat:p.latitude,lng:p.longitude,name:p.name,label:[p.name,p.admin1,p.country].filter(Boolean).join(', '),country:p.country||'',admin1:p.admin1||''};}
+function useLocation(){
+  if(!navigator.geolocation){$('#cityHint').textContent='Location is not available on this device.';return;}
+  $('#cityHint').textContent='Finding your sky…';
+  navigator.geolocation.getCurrentPosition(pos=>{chosen={lat:pos.coords.latitude,lng:pos.coords.longitude,name:'your location',label:'Your location',country:'',admin1:''};$('#city').value='Your location';$('#sugg').innerHTML='';$('#cityHint').textContent='Location selected.';},()=>{$('#cityHint').textContent='Could not get location — type your city instead.';},{enableHighAccuracy:false,timeout:9000,maximumAge:600000});
+}
+function validYear(y){return Number.isFinite(y)&&y>=1900&&y<LATEST;}
+async function ensureChosenFromText(){
+  if(chosen)return chosen;const q=$('#city').value.trim();if(q.length<2)return null;
+  const p=await geocode(q,1);if(!p)return null;chosen=placeFromGeo(p);$('#city').value=chosen.label;return chosen;
+}
+async function runWitness(){
+  $('#cityHint').textContent='';$('#yearHint').textContent='';
+  let y=parseInt($('#year').value,10);let place=await ensureChosenFromText();
+  if(!place){$('#cityHint').textContent='Pick your city from the list, or use your location.';return;}
+  if(!validYear(y)){$('#yearHint').textContent=`Enter a birth year between 1900 and ${LATEST-1}.`;return;}
+  let inputYear=y,clamped=false;if(y<1940){y=1940;clamped=true;}
+  setStep(2);cycleLoader();
+  try{const data=await fetchClimate(place.lat,place.lng,y);clearInterval(loaderTimer);renderWitness({...data,place:place.name==='your location'?place.label:place.name,placeLabel:place.label,country:place.country,admin1:place.admin1,lat:place.lat,lng:place.lng,birthYear:y,inputBirthYear:inputYear,clamped});}
+  catch(e){console.error(e);clearInterval(loaderTimer);$('#loadTitle').textContent='The live sky could not be reached.';$('#loadText').textContent='Check your connection, then try again.';setTimeout(()=>setStep(1),1700);}
+}
+function cycleLoader(){const titles=['Finding your first sky…','Reading the years after it…','Turning weather into witness…'];const bodies=['Weather is what happened outside. Climate is what kept happening after.','We are checking heat, rain, dry days, wind, and sunlight.','No prophecy. Just records, patterns, and a reason to act.'];let i=0;clearInterval(loaderTimer);loaderTimer=setInterval(()=>{i=(i+1)%titles.length;$('#loadTitle').textContent=titles[i];$('#loadText').textContent=bodies[i];},1450);}
+function avg(a){return a&&a.length?a.reduce((x,y)=>x+y,0)/a.length:null;}
+function sum(a){return a&&a.length?a.reduce((x,y)=>x+y,0):null;}
+function pct(arr,p){const a=[...arr].filter(Number.isFinite).sort((x,y)=>x-y);if(!a.length)return null;const i=(a.length-1)*p,lo=Math.floor(i),hi=Math.ceil(i);return a[lo]+(a[hi]-a[lo])*(i-lo);}
+const monthOf=s=>+s.slice(5,7),yearOf=s=>+s.slice(0,4),round=(v,d=1)=>v==null||Number.isNaN(v)?null:+v.toFixed(d);
+function getProjectionTarget(birthYear){const currentYear=Math.max(LATEST,new Date().getFullYear());const milestones=[50,60,70,80,90];for(const age of milestones){const target=birthYear+age;if(target>currentYear&&target<=2050)return{age,target};}if(2050>currentYear&&birthYear<2050)return{age:2050-birthYear,target:2050};return null;}
+async function fetchClimate(lat,lng,birthYear){
+  const dailyVars=['temperature_2m_max','precipitation_sum','wind_speed_10m_max','shortwave_radiation_sum'];
+  let arch=`https://archive-api.open-meteo.com/v1/archive?latitude=${lat}&longitude=${lng}&start_date=${birthYear}-01-01&end_date=${LATEST}-12-31&daily=${dailyVars.join(',')}&timezone=auto`;
+  let r=await fetch(arch);
+  if(!r.ok){arch=`https://archive-api.open-meteo.com/v1/archive?latitude=${lat}&longitude=${lng}&start_date=${birthYear}-01-01&end_date=${LATEST}-12-31&daily=temperature_2m_max&timezone=auto`;r=await fetch(arch);}
+  if(!r.ok)throw new Error('archive '+r.status);
+  const d=await r.json();const daily=d.daily||{},time=daily.time,tmax=daily.temperature_2m_max;if(!time||!tmax)throw new Error('no daily');
+  const rain=daily.precipitation_sum||[],wind=daily.wind_speed_10m_max||[],sun=daily.shortwave_radiation_sum||[];
+  const north=lat>=0,summer=north?[6,7,8]:[12,1,2],winter=north?[12,1,2]:[6,7,8],isS=m=>summer.includes(m),isW=m=>winter.includes(m),byYear={};
+  for(let i=0;i<time.length;i++){const yr=yearOf(time[i]),mo=monthOf(time[i]);const Y=(byYear[yr]=byYear[yr]||{all:[],s:[],w:[],rain:[],wind:[],sun:[]});const tv=tmax[i];if(tv!=null){Y.all.push(tv);if(isS(mo))Y.s.push(tv);if(isW(mo))Y.w.push(tv);}if(rain[i]!=null)Y.rain.push(rain[i]);if(wind[i]!=null)Y.wind.push(wind[i]);if(sun[i]!=null)Y.sun.push(sun[i]);}
+  const B=byYear[birthYear],L=byYear[LATEST];if(!B||!L)throw new Error('missing years');
+  const count=(a,th)=>a.filter(v=>v>=th).length;let threshold=40;if(count(B.all,40)<5)threshold=35;if(count(B.all,35)<5)threshold=Math.round(pct(B.all,0.95));
+  const hotBirth=count(B.all,threshold),hotNow=count(L.all,threshold);const warmDelta=round((avg(L.s)||0)-(avg(B.s)||0));
+  const coolTh=pct(B.all,0.10);const lostCool=Math.max(0,Math.round(B.w.filter(v=>v<=coolTh).length-L.w.filter(v=>v<=coolTh).length));
+  const dryTh=1;const dryBirth=B.rain.length?B.rain.filter(v=>v<dryTh).length:null;const dryNow=L.rain.length?L.rain.filter(v=>v<dryTh).length:null;
+  const rainBirth=sum(B.rain),rainNow=sum(L.rain),windBirth=avg(B.wind),windNow=avg(L.wind),sunBirth=avg(B.sun),sunNow=avg(L.sun);
+  const pctChange=(a,b)=>a!=null&&b!=null&&Math.abs(a)>0.001?round(((b-a)/Math.abs(a))*100,0):null;
+  const makeSeries=fn=>{const out=[];for(let yr=birthYear;yr<=LATEST;yr++){const Y=byYear[yr];if(!Y)continue;const v=fn(Y);if(v!=null&&!Number.isNaN(v))out.push({yr,v});}return out;};
+  const heatSeries=makeSeries(Y=>Y.s.length>=30?avg(Y.s):null),rainSeries=makeSeries(Y=>Y.rain.length>=250?sum(Y.rain):null),drySeries=makeSeries(Y=>Y.rain.length>=250?Y.rain.filter(v=>v<dryTh).length:null),windSeries=makeSeries(Y=>Y.wind.length>=250?avg(Y.wind):null),sunSeries=makeSeries(Y=>Y.sun.length>=250?avg(Y.sun):null);
+  const mk=(key,label,eyebrow,unit,precision,series,then,now,changeLabel,story)=>({key,label,eyebrow,unit,precision,series,then,now,changeLabel,story,copy:signalCopy[key]});
+  const signals=[mk('heat','Heat','Summer heat','°C',1,heatSeries,round(heatSeries[0]?.v),round(heatSeries.at(-1)?.v),`${warmDelta>=0?'+':''}${warmDelta}°C`,'Average summer temperature')];
+  if(rainSeries.length>2){const ch=pctChange(rainBirth,rainNow);signals.push(mk('rain','Rain','Rainfall rhythm','mm',0,rainSeries,round(rainBirth,0),round(rainNow,0),ch==null?'—':`${ch>=0?'+':''}${ch}%`,'Annual precipitation'));}
+  if(drySeries.length>2)signals.push(mk('dry','Dry days','Dryness pulse','days',0,drySeries,dryBirth,dryNow,(dryNow!=null&&dryBirth!=null)?`${dryNow-dryBirth>=0?'+':''}${dryNow-dryBirth} days`:'—','Days below 1 mm rain'));
+  if(windSeries.length>2)signals.push(mk('wind','Wind','Wind edge','km/h',1,windSeries,round(windBirth),round(windNow),(windNow!=null&&windBirth!=null)?`${windNow-windBirth>=0?'+':''}${round(windNow-windBirth)} km/h`:'—','Avg daily max wind'));
+  if(sunSeries.length>2)signals.push(mk('solar','Sun','Solar load','MJ/m²',1,sunSeries,round(sunBirth),round(sunNow),(sunNow!=null&&sunBirth!=null)?`${sunNow-sunBirth>=0?'+':''}${round(sunNow-sunBirth)} MJ/m²`:'—','Daily solar energy'));
+  let proj=null;try{const targetInfo=getProjectionTarget(birthYear);if(targetInfo){const target=targetInfo.target;const clim=`https://climate-api.open-meteo.com/v1/climate?latitude=${lat}&longitude=${lng}&start_date=2015-01-01&end_date=2050-12-31&models=MRI_AGCM3_2_S&daily=temperature_2m_max&timezone=auto`;const cr=await fetch(clim);if(cr.ok){const cd=await cr.json(),ct=cd.daily.time,cv=cd.daily.temperature_2m_max;const win=(lo,hi)=>{const a=[];for(let i=0;i<ct.length;i++){const yr=yearOf(ct[i]),mo=monthOf(ct[i]);if(yr>=lo&&yr<=hi&&isS(mo)&&cv[i]!=null)a.push(cv[i]);}return a;};const today=win(2015,2025),future=win(Math.max(2015,target-2),Math.min(2050,target+2));if(today.length>20&&future.length>20)proj={delta:round(avg(future)-avg(today)),target,age:targetInfo.age};}}}catch(e){}
+  return{threshold,hotBirth,hotNow,warmDelta,lostCool,dryBirth,dryNow,rainBirth,rainNow,windBirth,windNow,sunBirth,sunNow,signals,series:heatSeries,proj};
+}
+function fmt(v,sig){if(v==null||Number.isNaN(v))return '—';const p=sig?.precision??1;return `${Number(v).toFixed(p).replace(/\.0$/,'')}${sig?.unit?' '+sig.unit:''}`;}
+function renderWitness(d){
+  lastWitness=d;setStep(3);$('#latestLabel').textContent=LATEST;$('#placeLine').textContent=`${d.placeLabel||d.place} · ${d.birthYear} → ${LATEST}`;$('#storyTitle').innerHTML=`${d.place} did not change in headlines. <em>It changed in days.</em>`;
+  const heatShift=d.hotNow-d.hotBirth;const dryShift=d.dryNow!=null&&d.dryBirth!=null?d.dryNow-d.dryBirth:null;
+  $('#storyLead').textContent='This is not a forecast designed to scare you. It is an acknowledgement of the sky you have already lived inside.';
+  const lines=[
+    {b:d.hotBirth,txt:`days above ${d.threshold}°C in your mapped birth year.`},
+    {b:d.hotNow,txt:`days above that line in the latest mapped year.`},
+    {b:`${heatShift>=0?'+':''}${heatShift}`,txt:'more heat days across the same place.'}
+  ];
+  if(dryShift!=null)lines.push({b:`${dryShift>=0?'+':''}${dryShift}`,txt:'shift in days below 1 mm rain — the ground waiting longer or less.'});
+  if(d.proj)lines.push({b:`${d.proj.delta>=0?'+':''}${d.proj.delta}°C`,txt:`estimated summer shift by ${d.proj.target}, around age ${d.proj.age}.`});
+  if(d.clamped)lines.push({b:'1940',txt:'is where the available daily record begins here.'});
+  $('#witnessLines').innerHTML=lines.map(x=>`<div class="wLine"><b>${x.b}</b><span>${x.txt}</span></div>`).join('');
+  setupLenses(d.signals);selectSignal(d.signals[0].key,false);buildPostcard(d);
+  $('#handoffPlace').textContent=d.placeLabel||d.place;$('#handoffYear').textContent=d.inputBirthYear||d.birthYear;
+}
+function setupLenses(signals){$('#lensTabs').innerHTML=signals.map((s,i)=>`<button type="button" role="tab" aria-selected="${i===0?'true':'false'}" class="${i===0?'active':''}" data-key="${s.key}">${s.label}</button>`).join('');$$('#lensTabs button').forEach(btn=>btn.onclick=()=>selectSignal(btn.dataset.key,true));window.__signals=signals;}
+function selectSignal(key,animate=true){const signals=window.__signals||[];const sig=signals.find(s=>s.key===key)||signals[0];if(!sig)return;activeSignalKey=sig.key;window.__activeSignal=sig;$$('#lensTabs button').forEach(b=>{const on=b.dataset.key===sig.key;b.classList.toggle('active',on);b.setAttribute('aria-selected',on?'true':'false');});$('#lensTitle').textContent=sig.label;$('#lensCopy').textContent=sig.copy||sig.story;$('#lensDelta').textContent=sig.changeLabel||'—';$('#capL').textContent=sig.series[0]?.yr||'';$('#capR').textContent=sig.series.at(-1)?.yr||'';$('#metricGrid').innerHTML=`<div class="metric"><b>${fmt(sig.then??sig.series[0]?.v,sig)}</b><span>birth year</span></div><div class="metric"><b>${fmt(sig.now??sig.series.at(-1)?.v,sig)}</b><span>latest mapped year</span></div><div class="metric"><b>${sig.changeLabel||'—'}</b><span>life shift</span></div><div class="metric"><b>${sig.series.length}</b><span>years mapped</span></div>`;drawChart(sig.series,sig,animate);}
+function buildPostcard(d){
+  const text=(d.placeLabel||d.place||'').toLowerCase();const coastalNames=['mumbai','chennai','kolkata','kochi','visakhapatnam','vizag','goa','surat','puri','pondicherry','thiruvananthapuram','miami','jakarta','manila','lagos','venice','dhaka','karachi','new york','sydney','singapore','bangkok','alexandria','rotterdam','hamburg'];
+  let kind='general';if(coastalNames.some(c=>text.includes(c)))kind='coastal';else if((d.hotNow-d.hotBirth)>6||d.warmDelta>=0.6)kind='heat';else if(d.dryNow!=null&&d.dryBirth!=null&&(d.dryNow-d.dryBirth)>12)kind='dry';else if(d.rainBirth&&d.rainNow&&Math.abs((d.rainNow-d.rainBirth)/d.rainBirth)>.16)kind='rain';
+  const year=d.proj?.target||2050,age=d.proj?.age?`around age ${d.proj.age}`:'later in life',rawPlace=d.place||'your place',place=String(rawPlace).split(',')[0].trim()||'your place';
+  const cards={
+    coastal:{title:`${place}'s edge may not feel fixed.`,body:`By ${year}, ${age}, the story may not be one dramatic wave. It may be more days when water, heat, drains, and streets ask for attention. The sea does not need to swallow a city to change daily life.`,note:'Design for the edge, not just the skyline.'},
+    heat:{title:`Heat may become part of the schedule.`,body:`By ${year}, ${age}, the change may be felt in school mornings, work hours, power bills, and the body’s need to rest. A hotter sky changes ordinary decisions.`,note:'A cooler patch is a form of care.'},
+    dry:{title:`The ground may wait longer.`,body:`By ${year}, ${age}, the question may not only be how much rain falls. It may be when it arrives, how long the dry stretch lasts, and who has water when the waiting begins.`,note:'Design for the days between rain.'},
+    rain:{title:`Rain may arrive with a different rhythm.`,body:`By ${year}, ${age}, the same place may learn a different pattern: heavier bursts, longer pauses, and streets that need more room to breathe.`,note:'Design with water, not against it.'},
+    general:{title:`A harder version of home.`,body:`By ${year}, ${age}, ${place} may not become another planet. It may become a harder version of itself — warmer days, different rain, and less room for ignoring the sky.`,note:'Not a prophecy. A reason to design.'}
+  };
+  const c=cards[kind];$('#postVisual').className=`postVisual ${kind}`;const media=MEDIA[kind];$('#postVisual').style.setProperty('--post-img',media?`url(${media})`:'none');$('#postStamp').textContent=`Postcard from ${year}`;$('#postTitle').textContent=c.title;$('#postBody').textContent=c.body;$('#postNote').textContent=c.note;$('#postcardMiniTitle').textContent=`Your ${year} postcard is ready.`;$('#postcardMiniText').textContent=c.note;lastWitness.postcardKind=kind;lastWitness.postcard=c;
+}
+function openPostcard(){$('#postcardModal').classList.add('open');$('#postcardModal').setAttribute('aria-hidden','false');}
+function closePostcard(){$('#postcardModal').classList.remove('open');$('#postcardModal').setAttribute('aria-hidden','true');}
+function buildWitnessPayload(){if(!lastWitness||!chosen)return null;return{city:lastWitness.placeLabel||chosen.label||lastWitness.place,place:lastWitness.place||chosen.name||'',lat:chosen.lat,lng:chosen.lng,birth_year:lastWitness.inputBirthYear||lastWitness.birthYear,birthYear:lastWitness.inputBirthYear||lastWitness.birthYear,latest_year:LATEST,signals:{threshold:lastWitness.threshold,hot_birth:lastWitness.hotBirth,hot_latest:lastWitness.hotNow,warm_delta_c:lastWitness.warmDelta,dry_birth:lastWitness.dryBirth,dry_latest:lastWitness.dryNow,postcard_kind:lastWitness.postcardKind||'general'},source:'One Sky Act I Witness'}}
+function goActII(){const payload=buildWitnessPayload();if(!payload){setStep(1);return;}localStorage.setItem('oneSkyWitness',JSON.stringify(payload));localStorage.setItem('oneSky.act1',JSON.stringify(payload));const params=new URLSearchParams({city:payload.city||'',place:payload.place||'',lat:String(payload.lat ??''),lng:String(payload.lng ??''),birth_year:String(payload.birth_year||'')});location.href=ACT2_URL+'?'+params.toString();}
+function drawChart(series,meta={},animate=true){
+  const cv=$('#chart');if(!series||series.length<2||!cv)return;const dpr=Math.min(2,devicePixelRatio||1),W=Math.max(280,cv.clientWidth||680),H=Math.max(210,cv.clientHeight||250);cv.width=W*dpr;cv.height=H*dpr;const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);
+  const unit=meta.unit||'',precision=meta.precision??1,fmtVal=v=>`${Number(v).toFixed(precision).replace(/\.0$/,'')}${unit?' '+unit:''}`;const pad={l:18,r:18,t:22,b:25},xs=series.map(d=>d.yr),ys=series.map(d=>d.v);const x0=Math.min(...xs),x1=Math.max(...xs);let y0=Math.min(...ys),y1=Math.max(...ys);const yrPad=Math.max(unit==='days'?4:.35,(y1-y0||1)*0.18);y0-=yrPad;y1+=yrPad;const X=v=>pad.l+(v-x0)/(x1-x0||1)*(W-pad.l-pad.r),Y=v=>pad.t+(1-(v-y0)/(y1-y0||1))*(H-pad.t-pad.b);const pts=series.map(d=>({x:X(d.yr),y:Y(d.v),yr:d.yr,v:d.v}));const avgV=ys.reduce((a,b)=>a+b,0)/ys.length,base=series[0].v;
+  function smoothPath(points,n){if(!points.length)return;ctx.beginPath();ctx.moveTo(points[0].x,points[0].y);for(let i=0;i<n-1;i++){const p0=points[Math.max(0,i-1)],p1=points[i],p2=points[i+1],p3=points[Math.min(points.length-1,i+2)];ctx.bezierCurveTo(p1.x+(p2.x-p0.x)/6,p1.y+(p2.y-p0.y)/6,p2.x-(p3.x-p1.x)/6,p2.y-(p3.y-p1.y)/6,p2.x,p2.y);}}
+  function paint(n,hoverIdx,pinned){n=Math.max(2,Math.min(series.length,n));ctx.clearRect(0,0,W,H);const visible=pts.slice(0,n);const bg=ctx.createLinearGradient(0,0,0,H);bg.addColorStop(0,'rgba(255,182,110,.044)');bg.addColorStop(.56,'rgba(135,233,255,.024)');bg.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);ctx.save();ctx.strokeStyle='rgba(247,241,229,.075)';ctx.lineWidth=1;ctx.font='10px Spline Sans Mono, monospace';ctx.fillStyle='rgba(247,241,229,.38)';ctx.textBaseline='middle';for(let g=0;g<=4;g++){const val=y0+(y1-y0)*(1-g/4),yy=Y(val);ctx.beginPath();ctx.moveTo(pad.l,yy);ctx.lineTo(W-pad.r,yy);ctx.stroke();if(W>430)ctx.fillText(fmtVal(val),pad.l+2,yy-9);}ctx.setLineDash([5,7]);ctx.strokeStyle='rgba(135,233,255,.14)';ctx.beginPath();ctx.moveTo(pad.l,Y(avgV));ctx.lineTo(W-pad.r,Y(avgV));ctx.stroke();ctx.restore();ctx.save();ctx.beginPath();ctx.moveTo(visible[0].x,H-pad.b);smoothPath(visible,n);ctx.lineTo(visible[visible.length-1].x,H-pad.b);ctx.closePath();const fill=ctx.createLinearGradient(0,pad.t,0,H-pad.b);fill.addColorStop(0,'rgba(255,182,110,.30)');fill.addColorStop(.55,'rgba(135,233,255,.09)');fill.addColorStop(1,'rgba(255,182,110,0)');ctx.fillStyle=fill;ctx.fill();ctx.restore();ctx.save();smoothPath(visible,n);ctx.lineWidth=7;ctx.strokeStyle='rgba(255,182,110,.09)';ctx.lineCap='round';ctx.stroke();ctx.restore();ctx.save();smoothPath(visible,n);const gl=ctx.createLinearGradient(pad.l,0,W-pad.r,0);gl.addColorStop(0,'#87E9FF');gl.addColorStop(.48,'#F7F1E5');gl.addColorStop(1,'#FFB66E');ctx.strokeStyle=gl;ctx.lineWidth=2.45;ctx.lineCap='round';ctx.stroke();ctx.restore();const stride=Math.max(1,Math.round(series.length/26));for(let i=0;i<n;i+=stride){const p=pts[i],k=(series[i].v-y0)/(y1-y0);ctx.globalAlpha=.24+k*.34;ctx.fillStyle=series[i].v>=avgV?'#FFB66E':'#87E9FF';ctx.beginPath();ctx.arc(p.x,p.y,1.9,0,7);ctx.fill();}ctx.globalAlpha=1;const last=pts[n-1];ctx.fillStyle='#FFD99E';ctx.beginPath();ctx.arc(last.x,last.y,3.5,0,7);ctx.fill();ctx.strokeStyle='rgba(255,217,158,.24)';ctx.lineWidth=8;ctx.beginPath();ctx.arc(last.x,last.y,5.2,0,7);ctx.stroke();if(hoverIdx!=null){const p=pts[hoverIdx],delta=p.v-base;ctx.save();ctx.strokeStyle='rgba(247,241,229,.20)';ctx.beginPath();ctx.moveTo(p.x,pad.t);ctx.lineTo(p.x,H-pad.b);ctx.stroke();ctx.fillStyle=pinned?'#FFD99E':'#F7F1E5';ctx.beginPath();ctx.arc(p.x,p.y,5.5,0,7);ctx.fill();ctx.strokeStyle='rgba(3,6,17,.95)';ctx.lineWidth=2.2;ctx.stroke();ctx.restore();const tip=$('#tip');tip.style.opacity='1';tip.innerHTML=`<b>${fmtVal(p.v)}</b><br>${p.yr} · ${delta>=0?'+':''}${fmtVal(delta)} from start`;const rect=cv.getBoundingClientRect();tip.style.left=(rect.left+p.x)+'px';tip.style.top=(rect.top+p.y)+'px';}}
+  let progress=(reduce||animate===false)?1:.02,pinned=null,currentHover=null;function frame(){paint(Math.floor(series.length*progress),currentHover,pinned!=null);if(progress<1){progress=Math.min(1,progress+(reduce?1:.026));requestAnimationFrame(frame);}else paint(series.length,currentHover,pinned!=null);}frame();function nearest(clientX){const rect=cv.getBoundingClientRect(),cx=clientX-rect.left;let best=0,bd=1e9;for(let i=0;i<pts.length;i++){const dd=Math.abs(pts[i].x-cx);if(dd<bd){bd=dd;best=i;}}return best;}function move(e){currentHover=pinned!=null?pinned:nearest((e.touches&&e.touches[0]?e.touches[0].clientX:e.clientX));paint(series.length,currentHover,pinned!=null);}function off(){if(pinned==null){currentHover=null;paint(series.length);$('#tip').style.opacity='0';}}cv.onpointermove=move;cv.onpointerleave=off;cv.onclick=e=>{const idx=nearest(e.clientX);pinned=(pinned===idx?null:idx);currentHover=pinned;paint(series.length,currentHover,pinned!=null);};cv.ontouchstart=e=>{pinned=nearest(e.touches[0].clientX);currentHover=pinned;paint(series.length,currentHover,true);};cv.ontouchmove=e=>{currentHover=pinned=nearest(e.touches[0].clientX);paint(series.length,currentHover,true);};}
+addEventListener('resize',()=>{if(activeStep===4&&window.__activeSignal)drawChart(window.__activeSignal.series,window.__activeSignal,false);});
+init();
+</script>
+
+<script id="one-sky-act1-act2-navpatch-v11">
+(function(){
+  'use strict';
+  var ACT2 = './your-world/';
+  function buildFinalUrl(){
+    var payload = (typeof buildWitnessPayload === 'function') ? buildWitnessPayload() : null;
+    if(!payload) return null;
+    try{ localStorage.setItem('oneSkyWitness', JSON.stringify(payload)); }catch(e){}
+    try{ localStorage.setItem('oneSky.act1', JSON.stringify(payload)); }catch(e){}
+    var params = new URLSearchParams({
+      city: payload.city || '',
+      place: payload.place || '',
+      lat: String(payload.lat ?? ''),
+      lng: String(payload.lng ?? ''),
+      birth_year: String(payload.birth_year || '')
+    });
+    return ACT2 + '?' + params.toString();
+  }
+  function navigate(finalUrl){location.assign(finalUrl);return true;}
+  function attach(){
+    var btn = document.getElementById('toActII');
+    if(!btn) return;
+    btn.setAttribute('data-act2-url', ACT2);
+    btn.onclick = function(ev){
+      if (ev && ev.preventDefault) ev.preventDefault();
+      var finalUrl = buildFinalUrl();
+      if(!finalUrl){
+        if (typeof setStep === 'function') setStep(1);
+        return;
+      }
+      navigate(finalUrl);
+    };
+  }
+  if (document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', function(){ setTimeout(attach, 0); });
+  } else {
+    setTimeout(attach, 0);
+  }
+})();
+</script>
+
+<script id="one-sky-act1-postcard-media-v13">
+(function(){
+  'use strict';
+  var URLS = {
+    coastal: './assets/1.png',
+    heat:    './assets/2.png',
+    dry:     './assets/3.png',
+    rain:    './assets/4.png'
+  };
+  try{
+    if (typeof MEDIA !== 'undefined' && MEDIA){
+      MEDIA.coastal = URLS.coastal;
+      MEDIA.heat    = URLS.heat;
+      MEDIA.dry     = URLS.dry;
+      MEDIA.rain    = URLS.rain;
+    }
+  }catch(e){}
+  function setup(){
+    var pv = document.getElementById('postVisual');
+    if(!pv) return;
+    var applying = false;
+    function apply(){
+      if (applying) return;
+      var classes = (pv.className||'').split(/\s+/);
+      for (var k in URLS){
+        if (classes.indexOf(k) >= 0){
+          var want = 'url("' + URLS[k] + '")';
+          var cur = pv.style.getPropertyValue('--post-img');
+          if (cur !== want){
+            applying = true;
+            pv.style.setProperty('--post-img', want);
+            applying = false;
+          }
+          var probe = new Image();
+          probe.onerror = function(){
+            try{ pv.style.setProperty('--post-img','none'); }catch(e){}
+          };
+          probe.src = URLS[k];
+          return;
+        }
+      }
+    }
+    try{
+      new MutationObserver(apply).observe(pv, {attributes:true, attributeFilter:['class','style']});
+    }catch(e){}
+    apply();
+  }
+  if (document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', function(){ setTimeout(setup, 0); });
+  } else {
+    setTimeout(setup, 0);
+  }
+})();
+</script>
+
+<style id="one-sky-act1-scroll-reset-v16-css">
+html, body, #app, .stage, .scene { overflow-anchor: none; }
+</style>
+<script id="one-sky-act1-scroll-reset-v16">
+(function(){
+  'use strict';
+  try{ if (history && 'scrollRestoration' in history) history.scrollRestoration = 'manual'; }catch(e){}
+
+  function oneSkyResetSceneScroll(){
+    try{
+      var ae = document.activeElement;
+      if (ae && typeof ae.blur === 'function') ae.blur();
+
+      try{ window.scrollTo(0, 0); }catch(e){}
+
+      if (document.scrollingElement) document.scrollingElement.scrollTop = 0;
+      if (document.documentElement) document.documentElement.scrollTop = 0;
+      if (document.body)            document.body.scrollTop = 0;
+
+      var app    = document.getElementById('app');
+      var stage  = document.querySelector('.stage');
+      var active = document.querySelector('.scene.active');
+
+      if (app)    app.scrollTop = 0;
+      if (stage)  stage.scrollTop = 0;
+      if (active) active.scrollTop = 0;
+
+      try{ if (window.parent && window.parent !== window) window.parent.scrollTo(0, 0); }catch(e){}
+      try{ if (window.top    && window.top    !== window) window.top.scrollTo(0, 0); }catch(e){}
+    }catch(e){}
+  }
+
+  function oneSkyResetSceneScrollDeep(){
+    oneSkyResetSceneScroll();
+    try{ requestAnimationFrame(oneSkyResetSceneScroll); }catch(e){}
+    try{
+      requestAnimationFrame(function(){
+        requestAnimationFrame(oneSkyResetSceneScroll);
+      });
+    }catch(e){}
+    try{ setTimeout(oneSkyResetSceneScroll,  40); }catch(e){}
+    try{ setTimeout(oneSkyResetSceneScroll, 120); }catch(e){}
+    try{ setTimeout(oneSkyResetSceneScroll, 300); }catch(e){}
+    try{ setTimeout(oneSkyResetSceneScroll, 650); }catch(e){}
+  }
+
+  function wrapSetStep(){
+    try{
+      if (typeof setStep === 'function' && !setStep.__oneSkyWrapped){
+        var orig = setStep;
+        var wrapped = function(){
+          var r = orig.apply(this, arguments);
+          oneSkyResetSceneScrollDeep();
+          return r;
+        };
+        wrapped.__oneSkyWrapped = true;
+        try{ window.setStep = wrapped; }catch(e){}
+        try{ setStep = wrapped; }catch(e){}
+      }
+    }catch(e){}
+  }
+
+  function wrapRenderWitness(){
+    try{
+      if (typeof renderWitness === 'function' && !renderWitness.__oneSkyWrapped){
+        var orig = renderWitness;
+        var wrapped = function(){
+          var r = orig.apply(this, arguments);
+          oneSkyResetSceneScrollDeep();
+          return r;
+        };
+        wrapped.__oneSkyWrapped = true;
+        try{ window.renderWitness = wrapped; }catch(e){}
+        try{ renderWitness = wrapped; }catch(e){}
+      }
+    }catch(e){}
+  }
+
+  function attachFormSubmit(){
+    try{
+      var form = document.getElementById('witnessForm');
+      if (!form || form.__oneSkySubmitHooked) return;
+      form.__oneSkySubmitHooked = true;
+      form.addEventListener('submit', function(){
+        try{
+          var ae = document.activeElement;
+          if (ae && typeof ae.blur === 'function') ae.blur();
+        }catch(e){}
+        oneSkyResetSceneScrollDeep();
+      }, true);
+    }catch(e){}
+  }
+
+  function attachSceneObserver(){
+    try{
+      var scenes = document.querySelectorAll('.scene');
+      if (!scenes || !scenes.length) return;
+      var obs = new MutationObserver(function(muts){
+        for (var i = 0; i < muts.length; i++){
+          var m = muts[i];
+          if (m.type === 'attributes' && m.attributeName === 'class'){
+            var t = m.target;
+            if (t && t.classList && t.classList.contains('active')){
+              oneSkyResetSceneScrollDeep();
+              break;
+            }
+          }
+        }
+      });
+      for (var i = 0; i < scenes.length; i++){
+        try{ obs.observe(scenes[i], {attributes:true, attributeFilter:['class']}); }catch(e){}
+      }
+    }catch(e){}
+  }
+
+  function install(){
+    wrapSetStep();
+    wrapRenderWitness();
+    attachFormSubmit();
+    attachSceneObserver();
+    oneSkyResetSceneScrollDeep();
+  }
+
+  if (document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', function(){ setTimeout(install, 0); });
+  } else {
+    setTimeout(install, 0);
+  }
+})();
+</script>
+</body>
+</html>

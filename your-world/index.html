@@ -505,7 +505,7 @@ body.mood-noon .cld{opacity:.92}body.mood-night .cld{opacity:.22}body.mood-monso
     </section>
     <section class="tab-panel" id="panel-export" hidden>
       <div class="section"><div class="section-title"><h3>Ready for Act III</h3><span>Supabase payload</span></div><p class="hint">Saved as world_json + sky_score, city, birth year, lat/lng, vow and gifts. Anonymous by design.</p><div class="global-preview" id="globalPreview">If sealed now, your patch will join the shared sky.</div></div>
-      <div class="section"><pre class="payload" id="payloadPre"></pre></div>
+      <div class="section"><p id="sealStatus" role="status" aria-live="polite" class="hint" style="white-space:pre-wrap;overflow-wrap:anywhere"></p><button class="btn primary" id="retrySealBtn" type="button" hidden>Retry seal</button></div><div class="section"><pre class="payload" id="payloadPre"></pre></div>
       <div class="grid2"><button class="btn" id="copyPayloadBtn" type="button">Copy JSON</button><button class="btn" id="downloadPayloadBtn" type="button">Download JSON</button></div>
     </section>
   </div>
@@ -813,7 +813,7 @@ function wire(){
   $$('[data-open]').forEach(function(b){b.addEventListener('click',function(){openDrawer(b.getAttribute('data-open')||'creator');});});
   $$('.tab').forEach(function(t){t.addEventListener('click',function(){openDrawer(t.getAttribute('data-tab')||'creator');});});
   $('#closeDrawer').addEventListener('click',function(){dom.drawer.classList.remove('open');document.body.classList.remove('drawer-open');});
-  $('#sealBtn').addEventListener('click',seal);$('#sealTopBtn').addEventListener('click',seal);$('#resetBtn').addEventListener('click',reset);
+  $('#retrySealBtn').addEventListener('click',seal);$('#sealBtn').addEventListener('click',seal);$('#sealTopBtn').addEventListener('click',seal);$('#resetBtn').addEventListener('click',reset);
   dom.undoBtn.addEventListener('click',undo);dom.redoBtn.addEventListener('click',redo);
   $('#copyPayloadBtn').addEventListener('click',copyPayload);$('#downloadPayloadBtn').addEventListener('click',downloadPayload);
   dom.vowInput.addEventListener('input',function(){var v=dom.vowInput.value.trim();dom.vowDisplay.textContent=v?'\u201c'+v+'\u201d':'';updatePayload();});
@@ -1519,42 +1519,55 @@ async function seal() {
 
 
   openDrawer('export'); updatePayload();
-  addLog('Sealing world…', 'Sending this patch to the shared Commons.', 'good', 'budget');
-  toast('Sealing your world…');
-  if(!confirm('Publish this world to the public Commons? Its location (including coordinates), birth year, design and vow may be visible to others.'))return;
+  var status=document.getElementById('sealStatus'),retry=document.getElementById('retrySealBtn');
+  function show(message,canRetry){status.textContent=message;retry.hidden=!canRetry;}
+  if(!confirm('Publish this world to the public Commons? Its location (including coordinates), birth year, design and vow may be visible to others.')){
+    show('Publication cancelled. Your world is still editable.',true);return;
+  }
   saveDraft();window.__oneSkySealing=true;
-  ['sealBtn','sealTopBtn'].forEach(function(id){var b=document.getElementById(id);if(b){b.disabled=true;b.textContent='Sealing…';}});
-
-  try {
-    var r = await fetch(SUPABASE_URL + '/rest/v1/world_patches', {
-      method: 'POST',
-      headers: {
-        'apikey': SUPABASE_KEY,
-        'Authorization': 'Bearer ' + SUPABASE_KEY,
-        'Content-Type': 'application/json',
-        'Prefer': 'return=representation'
-      },
-      body: JSON.stringify(row)
-    });
-    if (!r.ok) { var txt=await r.text(); throw new Error('Supabase ' + r.status + ': ' + txt); }
-    var inserted = await r.json();
-    var patchId = inserted && inserted[0] && inserted[0].id;
-    if(!patchId)throw new Error('No patch id returned');
-    safeSet('oneSkyMyPatchId', patchId);
-    safeSet('oneSkyAct2URL', location.href);
-    saveDraft();
-    toast('Sealed ✓  Opening the Commons…');
-    setTimeout(function() {
-      window.location.href = ACT3_URL + '?id=' + encodeURIComponent(patchId);
-    }, 1100);
-  } catch(err) {
-    console.error('[OneSky] seal error:', err);
+  ['sealBtn','sealTopBtn','retrySealBtn'].forEach(function(id){var b=document.getElementById(id);if(b)b.disabled=true;});
+  show('Saving your world to the shared Commons…',false);
+  var auth={'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY,'Content-Type':'application/json'};
+  var fingerprint=JSON.stringify(row),pending=safeJson(safeGet('sky1.pendingSeal'));
+  var isRetry=pending.fingerprint===fingerprint&&typeof pending.id==='string';
+  var patchId;
+  async function verify(id){
+    var response=await fetch(SUPABASE_URL+'/rest/v1/world_patches?select=id&id=eq.'+encodeURIComponent(id),{headers:auth});
+    if(!response.ok)throw new Error('Read-back HTTP '+response.status);
+    var list=await response.json();return list.some(function(x){return x.id===id;});
+  }
+  try{
+    patchId=isRetry?pending.id:crypto.randomUUID();
+    row.id=patchId;
+    safeSet('sky1.pendingSeal',JSON.stringify({id:patchId,fingerprint:fingerprint}));
+    var exists=isRetry&&await verify(patchId);
+    if(!exists){
+      var response=await fetch(SUPABASE_URL+'/rest/v1/world_patches?select=id',{
+        method:'POST',headers:Object.assign({},auth,{'Prefer':'return=representation'}),body:JSON.stringify(row)
+      });
+      if(!response.ok){
+        var info=await response.json().catch(function(){return {};});
+        if(response.status!==409||!await verify(patchId)){
+          throw new Error('Database HTTP '+response.status+' '+(info.code||'')+' — '+(info.message||'The write was not accepted.'));
+        }
+      }
+    }
+    if(!await verify(patchId))throw new Error('The server did not return the saved world. Check access policies or retry to verify.');
+    safeSet('oneSkyMyPatchId',patchId);safeSet('oneSkyAct2URL',location.href);
+    saveDraft();safeSet('sky1.pendingSeal','');
+    show('Saved and verified in the database. Opening Commons…',false);
+    toast('Sealed ✓ Opening the Commons…');
+    setTimeout(function(){location.assign(ACT3_URL+'?id='+encodeURIComponent(patchId));},700);
+  }catch(err){
+    console.error('[OneSky] seal failed',err);
     window.__oneSkySealing=false;
-    ['sealBtn','sealTopBtn'].forEach(function(id){var b=document.getElementById(id);if(b){b.disabled=false;b.textContent=id==='sealBtn'?'Seal world →':'Seal';}});
-    toast('Seal failed — payload saved locally. Try again.');
-    addLog('Seal error', 'Payload saved locally. Export JSON as backup.', 'warn', 'budget');
+    ['sealBtn','sealTopBtn','retrySealBtn'].forEach(function(id){var b=document.getElementById(id);if(b)b.disabled=false;});
+    show('Save not confirmed. Your draft is safe in this browser. '+String(err.message||err).slice(0,240)+' Retry uses the same record ID for an unchanged world.',true);
+    toast('Save not confirmed — see the status in the export panel.');
+    addLog('Save not confirmed','Draft retained in this browser. Retry to verify or download JSON.','warn','budget');
   }
 }
+
 function buildPayload(){
   var vowText=dom.vowInput?dom.vowInput.value.trim():'';
   return {

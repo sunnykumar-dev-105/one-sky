@@ -17,6 +17,8 @@ An interactive climate-learning platform that connects personal climate history,
 
 </div>
 
+[**Follow the seven-screen walkthrough**](https://sunnykumar-dev-105.github.io/#one-sky) · [Change the power source behind an EV](https://sunnykumar-dev-105.github.io/#one-sky)
+
 [![One Sky opens with a place and a personal timeline](docs/tour/witness.webp)](https://sunnykumar-dev-105.github.io/one-sky/)
 
 ## Why One Sky?
@@ -39,6 +41,7 @@ One Sky explores a different approach: connect climate data to a person's place 
 | Seal · review the handoff | Commons · compare decisions |
 |---|---|
 | ![Arrival after sealing a world](docs/tour/seal.webp) | ![Worlds displayed together in Commons](docs/tour/commons.webp) |
+| ![Open a village patch](docs/tour/village.webp) | ![Explore place memories](docs/tour/atlas.webp) |
 
 I designed this sequence to move from recognition to a choice and then to collective consequences. The counters in these captures describe an example session. A stronger test of learning would ask visitors to explain a different trade-off without hints a week later.
 

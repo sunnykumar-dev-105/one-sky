@@ -17,18 +17,30 @@ An interactive climate-learning platform that connects personal climate history,
 
 </div>
 
-<table>
-<tr>
-<td width="50%"><img src="assets/1.png" alt="One Sky climate postcard artwork" width="100%"></td>
-<td width="50%"><img src="assets/2.png" alt="One Sky climate postcard artwork" width="100%"></td>
-</tr>
-</table>
+[![One Sky opens with a place and a personal timeline](docs/tour/witness.webp)](https://sunnykumar-dev-105.github.io/one-sky/)
 
 ## Why One Sky?
 
 Climate change is experienced locally, but its causes, consequences and possible responses are interconnected. Climate communication can be difficult to relate to one's own lifetime, and abstract sustainability advice often leaves people without an understanding of tradeoffs.
 
 One Sky explores a different approach: connect climate data to a person's place and lifetime, let them experiment with environmental decisions, then bring those decisions into a collective experience.
+
+## A five-minute experiment
+
+**Choose a place you know.** In Witness, use a city and a year to ground an abstract timescale in local experience. The Mumbai postcard imagines a possible future. Its story is distinct from the historical observations.
+
+| Witness · interpret a local scenario | Your World · change one assumption |
+|---|---|
+| ![A fictional postcard from Mumbai in 2049](docs/tour/postcard.webp) | ![The builder flags an electric vehicle on a coal grid](docs/tour/builder.webp) |
+| What would a warmer, wetter day mean for familiar streets? | Place an EV on a coal-powered grid. Keep the car and change the electricity supply. What advice changes? |
+
+**Seal the patch.** The builder sends the world to Supabase and passes its returned ID into Commons. A draft can survive navigation. A confirmed save needs a database response. Blindly retrying a write after a timeout could create a second world.
+
+| Seal · review the handoff | Commons · compare decisions |
+|---|---|
+| ![Arrival after sealing a world](docs/tour/seal.webp) | ![Worlds displayed together in Commons](docs/tour/commons.webp) |
+
+I designed this sequence to move from recognition to a choice and then to collective consequences. The counters in these captures describe an example session. A stronger test of learning would ask visitors to explain a different trade-off without hints a week later.
 
 ## The experience
 
